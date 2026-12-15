@@ -3,6 +3,13 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - safetylens.py
+      - schema.sql
+      - cohort.sql
+      - requirements.txt
+      - tests/test_pipeline.py
+      - .github/workflows/benchmark.yml
 permissions:
   contents: read
 jobs:

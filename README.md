@@ -36,6 +36,10 @@ The full run needs internet access, disk space for the original 305 MB compresse
 ## Status
 The initial full-data benchmark completed twice on GitHub Actions on 2026-12-15. Both runs produced identical aggregate metrics and all six software tests passed. See [Experiment 001](research/experiment-001/README.md) for the fixed research record, exact aggregate outputs and limitations. The initial model has modest queue prioritization benefit in a strongly imbalanced, safety-linked cohort; the validation-selected thresholds did not reach their target recall on held-out data. No clinical, workflow time-saving or external generalizability claim. Cloud warehouse, UI, external validation and prospective evaluation remain unimplemented. Research validity takes precedence over portfolio or recruitment goals.
 
+## Follow-up experiments
+- [Experiment 002 — integrity audit](research/experiment-002/findings.md): reconciled source counts and uncovered cross-period abstract duplicates and reporting-date limitations.
+- [Experiment 003 — development comparison](research/experiment-003/README.md): prespecified classical model and keyword comparisons with stricter duplicate grouping; no new scoring on original test.
+
 ## Files
 - `safetylens.py`: download, audit, label, group, split, cross-validate, evaluate
 - `schema.sql`, `cohort.sql`: relational source and cohort query

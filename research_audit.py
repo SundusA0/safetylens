@@ -68,7 +68,7 @@ def simhash(grams):
         h=int.from_bytes(hashlib.blake2b(' '.join(gram).encode(),digest_size=8).digest(),'big')
         for b in range(64):sums[b]+=1 if (h>>b)&1 else -1
     return sum(1<<b for b,v in enumerate(sums) if v>0)
-def near_duplicates(texts,meta,max_bucket=200):
+def near_duplicates(texts,meta,max_bucket=200,on_pair=None):
     # Store fingerprints and text only; construct shingles on demand for candidates.
     buckets=defaultdict(list);out=Counter({'eligible_abstracts':0,'short_abstracts':0,'skipped_large_buckets':0,'candidate_pairs':0,'qualifying_pairs':0,'cross_period_pairs':0,'discordant_cross_period_pairs':0})
     for i,s in enumerate(texts):
@@ -85,6 +85,7 @@ def near_duplicates(texts,meta,max_bucket=200):
             a,b=shingles(texts[i]),shingles(texts[j])
             if len(a&b)/len(a|b)<.85:continue
             out['qualifying_pairs']+=1
+            if on_pair is not None: on_pair(i,j)
             p,q=meta[i]['period'],meta[j]['period']
             if p!=q and 'unknown' not in (p,q):
                 out['cross_period_pairs']+=1
