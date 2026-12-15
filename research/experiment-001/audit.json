@@ -1,0 +1,51 @@
+{
+  "source_rows": 65648,
+  "source_report_links": 256240,
+  "unknown_label": 0,
+  "unknown_year": 0,
+  "cross_period_group_rows": 0,
+  "splits": {
+    "test": {
+      "n": 19377,
+      "positive": 18020,
+      "groups": 19377,
+      "years": [
+        2020,
+        2022
+      ]
+    },
+    "train": {
+      "n": 31574,
+      "positive": 30125,
+      "groups": 31574,
+      "years": [
+        1968,
+        2017
+      ]
+    },
+    "validation": {
+      "n": 14697,
+      "positive": 13867,
+      "groups": 14697,
+      "years": [
+        2018,
+        2019
+      ]
+    }
+  },
+  "revision": "eedf5696a3f909f91f9fdb60e1b0e3343fce1b0b",
+  "sha256": {
+    "matches_0.json.gz": "93ba244c9e2fedcb330b62153e026a36dca0f368f5855d210b98d3e2c132640b",
+    "matches_1.json.gz": "653e72a5d6ac10285474ff3dc6928a5142b6b2d8434d5c23955e7d924057e3d5",
+    "matches_2.json.gz": "4abad7033af3f836dfd0ae4102559dc0501f9c21b39584c4c1e3727e33bd3be1",
+    "matches_3.json.gz": "77857bcd15a54fb15c4458ee54554b1042d2604bc96c6180ba34c52314199660",
+    "matches_4.json.gz": "8b9c885e65edd13ba0fd444fdf0208206ec4e804ed20b5df8e799580627ce00c",
+    "matches_5.json.gz": "1c1d2f971348acfdc98f39e04e2c7c86b210d8f9a86a83a1855c4c9042e2150f",
+    "matches_6.json.gz": "a9a3c7e776cb5602cb8043db89edfdbb20fb1404552841678bb31129b84c9a23"
+  },
+  "article_count_with_reports": 65648,
+  "label_counts_before_split": {
+    "0": 3636,
+    "1": 62012
+  }
+}

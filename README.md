@@ -34,7 +34,7 @@ The full run needs internet access, disk space for the original 305 MB compresse
 - Retrospective publication-year separation is not a prospective regulatory simulation: report dates and indexing dates can lag publication, and the historical corpus is selected by known safety report linkage. A deployment simulation needs as-of report availability, independently sampled literature and workflow validation.
 
 ## Status
-Initial software implementation; local tests use small fabricated fixtures only to verify code behavior, never to estimate real-world performance. Full BioDEX data has **not** been downloaded or trained on in the authoring environment because external network access was unavailable. No real-data performance or workload reduction claim yet. Review dataset audit and class counts before interpreting results. Cloud warehouse, UI, external validation and prospective evaluation are not implemented yet.
+The initial full-data benchmark completed twice on GitHub Actions on 2026-12-15. Both runs produced identical aggregate metrics and all six software tests passed. See [Experiment 001](research/experiment-001/README.md) for the fixed research record, exact aggregate outputs and limitations. The initial model has modest queue prioritization benefit in a strongly imbalanced, safety-linked cohort; the validation-selected thresholds did not reach their target recall on held-out data. No clinical, workflow time-saving or external generalizability claim. Cloud warehouse, UI, external validation and prospective evaluation remain unimplemented. Research validity takes precedence over portfolio or recruitment goals.
 
 ## Files
 - `safetylens.py`: download, audit, label, group, split, cross-validate, evaluate

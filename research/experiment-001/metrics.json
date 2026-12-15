@@ -1,0 +1,62 @@
+{
+  "best_params": {
+    "lr__C": 1
+  },
+  "cv_mean_average_precision": 0.9875125450943887,
+  "cv_fold_average_precision": [
+    0.987724716920717,
+    0.9866410593931134,
+    0.9867352871213388,
+    0.9883989434762757,
+    0.988062718560498
+  ],
+  "validation": {
+    "average_precision": 0.9833328812085137,
+    "roc_auc": 0.8002539616894057,
+    "brier": 0.04962880292595374
+  },
+  "test": {
+    "average_precision": 0.9718995398948493,
+    "roc_auc": 0.7565306132463969,
+    "brier": 0.062007090469831605
+  },
+  "test_prevalence_baseline": {
+    "average_precision": 0.9299685193786448,
+    "roc_auc": 0.5,
+    "brier": 0.06570977770583339
+  },
+  "queue": {
+    "0.95": {
+      "validation_selected_threshold": {
+        "threshold": 0.9042662265473008,
+        "review_fraction": 0.9352248758249982,
+        "recall": 0.95002523977789
+      },
+      "test_fixed_threshold_review_fraction": 0.9339423027300408,
+      "test_fixed_threshold_recall": 0.9491675915649278,
+      "test_fixed_threshold_precision": 0.9451290269105377,
+      "test_retrospective_curve": {
+        "threshold": 0.9036743675437123,
+        "review_fraction": 0.9350776694018682,
+        "recall": 0.95
+      },
+      "random_order_expected_recall_at_same_fraction": 0.9339423027300408
+    },
+    "0.99": {
+      "validation_selected_threshold": {
+        "threshold": 0.8484681788864968,
+        "review_fraction": 0.9831258079880247,
+        "recall": 0.9900483161462464
+      },
+      "test_fixed_threshold_review_fraction": 0.9822986014346906,
+      "test_fixed_threshold_recall": 0.9889012208657048,
+      "test_fixed_threshold_precision": 0.9362193968687612,
+      "test_retrospective_curve": {
+        "threshold": 0.8443943042976856,
+        "review_fraction": 0.9837952211384631,
+        "recall": 0.9900110987791343
+      },
+      "random_order_expected_recall_at_same_fraction": 0.9822986014346906
+    }
+  }
+}
