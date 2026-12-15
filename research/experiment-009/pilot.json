@@ -1,0 +1,26 @@
+{
+  "archive_bytes": 132734387,
+  "archive_sha256": "eb7173af04cb97310df48205a0571c378075340ab9a706f5805b1a10e2b46ef9",
+  "counts": {
+    "records_with_multiple_explicit_pmids": 0,
+    "records_with_reference": 32789,
+    "records_with_single_explicit_pmid": 107,
+    "references_without_explicit_pmid": 32682,
+    "report_records": 397119,
+    "seriousness_1": 219927,
+    "seriousness_2": 177192,
+    "seriousness_unknown": 0,
+    "single_pmid_missing_or_ambiguous_report_id": 0
+  },
+  "scope": "Quarterly record/version feasibility only; identifiers and labels not validated at article level; no predictions or independence claim",
+  "single_candidate_record_seriousness": {
+    "1": 101,
+    "2": 6,
+    "unknown": 0
+  },
+  "source": "https://fis.fda.gov/content/Exports/faers_xml_2024q2.zip",
+  "unique_explicit_candidate_pmids": 79,
+  "unique_report_ids_among_single_candidates": 107,
+  "unique_single_candidate_pmids": 79,
+  "xml_members": 3
+}

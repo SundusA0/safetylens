@@ -1,0 +1,30 @@
+name: FDA citation identifier feasibility
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - citation_feasibility.py
+      - tests/test_citation_feasibility.py
+      - .github/workflows/citation-feasibility.yml
+permissions:
+  contents: read
+jobs:
+  citation-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pytest==9.2.0
+      - run: python -m pytest -q tests/test_citation_feasibility.py
+      - run: python citation_feasibility.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: citation-feasibility-aggregate
+          path: results/citation_feasibility.json
+          if-no-files-found: error
