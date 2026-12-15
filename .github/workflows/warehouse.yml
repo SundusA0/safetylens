@@ -1,0 +1,34 @@
+name: BioDEX analytics warehouse
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'warehouse/**'
+      - tests/test_warehouse.py
+      - .github/workflows/warehouse.yml
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-calibration.txt -r warehouse/requirements.txt
+      - run: python -m pytest -q
+      - run: python -m warehouse.build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: biodex-warehouse-aggregate
+          path: |
+            results/warehouse/period_summary.csv
+            results/warehouse/warehouse_audit.json
+          if-no-files-found: error

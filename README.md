@@ -42,6 +42,8 @@ The initial full-data benchmark completed twice on GitHub Actions on 2026-12-15.
 - [Experiment 004 — calibration and uncertainty](research/experiment-004/findings.md): calibrated probability estimates, conditional bootstrap uncertainty and fixed-cutoff analysis completed.
 - [Experiment 005 — external evidence feasibility](research/experiment-005/README.md): candidate review completed; compatible independent labeled data not yet verified.
 
+- [Experiment 006 — analytics warehouse](warehouse/README.md): SQL cross-engine reconciliation, local Parquet and opt-in aggregate-only BigQuery adapter; execution pending.
+
 ## Files
 - `safetylens.py`: download, audit, label, group, split, cross-validate, evaluate
 - `schema.sql`, `cohort.sql`: relational source and cohort query
