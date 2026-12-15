@@ -19,3 +19,5 @@ The API explicitly projects only selected aggregate fields from six archived JSO
 The dedicated CI workflow additionally runs a Chromium browser smoke test using Playwright against the local server; it checks both selectors, rendered values and absence of browser errors. The browser is only used for software verification, not clinical evidence.
 
 Initial dashboard: [successful API and Chromium CI](https://github.com/SundusA0/safetylens/actions/runs/49626433475), three API tests passed; also confirmed running locally on macOS. UI refinement adds sidebar, annual cohort and comparison charts, downloadable Markdown and JSON reports, and favicon. Refined version passed [CI](https://github.com/SundusA0/safetylens/actions/runs/49627913880): four API tests, JavaScript syntax check and Chromium smoke test. The downloads contain only archived aggregate evidence and limitations, not new research or raw records.
+
+For an integrated CI reproduction, `requirements-tested.txt` records the versions installed in the successful refined dashboard run (including the browser test dependency). The smaller `requirements.txt` remains the local installation entry point.

@@ -1,0 +1,53 @@
+name: SafetyLens integrated release checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/**'
+      - 'dashboard/**'
+      - 'warehouse/**'
+      - 'tests/**'
+      - '*.py'
+      - '*.sql'
+      - 'requirements*.txt'
+      - '.github/workflows/release-check.yml'
+      - 'research/**'
+      - '.gitignore'
+permissions:
+  contents: read
+jobs:
+  integrated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONHASHSEED: '42'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements-calibration.txt -r warehouse/requirements.txt -r dashboard/requirements-tested.txt
+      - run: pip check
+      - run: python tools/check_release.py
+      - run: python -m pytest -q
+      - run: node --check dashboard/static/app.js
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m dashboard.browser_check
+  dependency-advisories:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pip-audit
+      - run: pip-audit --strict --no-deps -r requirements-calibration.txt -r warehouse/requirements.txt -r dashboard/requirements-tested.txt

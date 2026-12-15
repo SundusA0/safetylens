@@ -10,7 +10,11 @@ Uses the authors' [BioDEX raw dataset](https://huggingface.co/datasets/BioDEX/ra
 
 The binary article-level label is 1 if any latest linked report has FDA seriousness code 1; 0 only if every latest linked report explicitly has code 2; otherwise unknown and excluded. Conflicting labels for the same case/version become unknown. Labels represent historical report classifications, not adjudicated causal links or clinical severity. Unknowns are not negatives. Articles without abstracts are excluded. Report IDs are retained locally solely for leakage control and never features. Features are title and abstract only.
 
-## Run
+## Explore verified results locally
+
+From the repository root, create a virtual environment, install `dashboard/requirements.txt`, then run `python -m uvicorn dashboard.api:app --host 127.0.0.1 --port 8000`. Open http://127.0.0.1:8000/. No dataset download is needed to explore the archived aggregates. See [dashboard guide](dashboard/README.md).
+
+## Run the research pipeline
 Python 3.11 recommended.
 
 ```bash
@@ -45,6 +49,10 @@ The initial full-data benchmark completed twice on GitHub Actions on 2026-12-15.
 - [Experiment 006 — analytics warehouse](research/experiment-006/README.md): verified SQL cross-engine reconciliation and local Parquet counts; authenticated BigQuery execution pending.
 - [Experiment 007 — research dashboard and API](dashboard/README.md): interactive aggregate evidence explorer; original and refined API/browser checks passed.
 - [Experiment 008 — research manuscript](research/experiment-008/README.md): unpublished technical report draft and evidence traceability; owner review and release checks pending.
+
+## Release status
+
+Private research prototype. See [release review](research/release-review.md), [data usage](DATA_USAGE.md) and [security boundaries](SECURITY.md). The original benchmark is manual-dispatch only. No public release or open-source license has been approved. Courtesy of the U.S. National Library of Medicine; this project is not endorsed by NLM and does not reflect its latest data.
 
 ## Files
 - `safetylens.py`: download, audit, label, group, split, cross-validate, evaluate

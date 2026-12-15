@@ -1,15 +1,7 @@
 name: BioDEX benchmark
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - safetylens.py
-      - schema.sql
-      - cohort.sql
-      - requirements.txt
-      - tests/test_pipeline.py
-      - .github/workflows/benchmark.yml
+  # Frozen historical experiment: rerun only by deliberate manual dispatch.
 permissions:
   contents: read
 jobs:

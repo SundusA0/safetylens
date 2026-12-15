@@ -158,7 +158,7 @@ SafetyLens provides a reproducible research prototype for retrospective prioriti
 
 ## Data, code and declarations
 
-- Source data: BioDEX raw dataset [4]; revision and hashes are in Experiment 001. Raw records and model weights are not redistributed here.
+- Source data: BioDEX raw dataset [4]; revision and hashes are in Experiment 001. Raw records and model weights are not redistributed here. Courtesy of the U.S. National Library of Medicine. No NLM endorsement is implied, and the historical resource does not reflect the most current or accurate data available from NLM. See repository DATA_USAGE.md for mixed upstream licensing boundaries.
 - Code and aggregate evidence: private SafetyLens repository, at the experiment paths listed in the accompanying evidence map. Public release is not yet authorized. The data license and dependencies require review before redistribution.
 - Human participants: no new participant recruitment or patient intervention was performed in the implemented retrospective analysis. Institutional ethics determination, if applicable, has not been obtained or documented; do not infer exemption.
 - Funding, competing interests, author contributions and affiliations: to be confirmed by the project owner before dissemination.

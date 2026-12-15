@@ -18,7 +18,7 @@
 - [x] Verify cited BioDEX, LiSA, EMA and FDA source references.
 - [ ] Project owner reviews manuscript and verifies every interpretation and calculation.
 - [ ] Audit full source licensing and dependencies; decide whether public code/data redistribution is permitted.
-- [ ] Review full repository for sensitive data, credentials, unwanted files, licenses and reproducibility.
+- [ ] Complete full-history, log/artifact, security and rights review. Initial bounded review and remediation: [release review](../release-review.md).
 - [ ] Confirm authorship, affiliations, contributions, funding, competing interests, AI disclosure and ethics requirements.
 - [ ] Produce figures and complete reporting checklist appropriate to target venue.
 - [ ] Investigate Experiment 003 numerical variation; repeat calibration if making repeatability claims.
