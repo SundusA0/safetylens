@@ -1,0 +1,61 @@
+{
+  "archive_sha256": "eb7173af04cb97310df48205a0571c378075340ab9a706f5805b1a10e2b46ef9",
+  "frame_reconciled": true,
+  "original_revision": "eedf5696a3f909f91f9fdb60e1b0e3343fce1b0b",
+  "overlap": {
+    "candidate_articles": 1240,
+    "candidates_without_detected_overlap_or_screening_flags": 1238,
+    "cross_source_near_screen": {
+      "cross_candidate_pairs": 5205,
+      "cross_qualifying_pairs": 0,
+      "short_original_abstracts": 99
+    },
+    "original_articles": 65648,
+    "original_counts_reconciled": true,
+    "original_report_links": 256240,
+    "reason_counts": {
+      "abstract": 0,
+      "doi": 0,
+      "missing_candidate_report_id": 0,
+      "near_abstract": 0,
+      "pmid": 0,
+      "report_id": 0,
+      "short_candidate_abstract": 2,
+      "title": 0
+    },
+    "union_cross_source_overlap": 0,
+    "union_overlap_or_screening_flags": 2,
+    "within_candidate_near_screen": {
+      "candidate_pairs": 62,
+      "cross_period_pairs": 0,
+      "discordant_cross_period_pairs": 0,
+      "eligible_abstracts": 1238,
+      "qualifying_pairs": 0,
+      "short_abstracts": 2,
+      "skipped_large_buckets": 0
+    }
+  },
+  "resolution": {
+    "counts": {
+      "after_2024_publication_year": 22,
+      "ambiguous_exact_match": 0,
+      "date_compatible_candidate": 1474,
+      "missing_or_ambiguous_publication_year": 0,
+      "no_exact_pubmed_match": 778,
+      "pre_2023_publication_year": 283,
+      "unavailable": 0
+    },
+    "distinct_date_compatible_pmids": 1474,
+    "distinct_feature_candidates": 1240,
+    "distinct_resolved_pmids": 1779,
+    "error_types": {},
+    "exact_match_fraction": 0.6957371920219007,
+    "failed_batches": 0,
+    "frame_size": 2557,
+    "inconsistent_feature_pmids_excluded": 0,
+    "single_exact_doi_matches": 1779,
+    "status": "completed"
+  },
+  "scope": "Identifier and heuristic overlap feasibility only; no adjudicated citation, independent labels, model scores or external validity",
+  "verified_original_hashes": 7
+}

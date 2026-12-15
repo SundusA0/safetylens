@@ -73,7 +73,8 @@ Open http://127.0.0.1:8000/ for the application and http://127.0.0.1:8000/docs f
 | 009 · Post-BioDEX temporal cohort feasibility | [Pilot protocol](research/experiment-009/README.md) | Verified: 79 unique explicit PMID candidates |
 | 010 · Citation identifier feasibility | [Protocol](research/experiment-010/README.md) | Verified: 2,620 DOI candidates; 65 date-compatible PMID candidates with abstracts |
 | 011 · Exact DOI resolution pilot | [Protocol](research/experiment-011/README.md) | Verified: 129/200 exact matches; 85 date-compatible with title and abstract |
-| 012 · Full DOI and overlap audit | [Protocol](research/experiment-012/README.md) | Implementation; execution pending |
+| 012 · Full DOI and overlap audit | [Protocol](research/experiment-012/README.md) | Verified: 1,238 candidates pass specified overlap checks |
+| 013 · Provisional case-version labels | [Protocol](research/experiment-013/README.md) | Implementation; execution pending, not external validation |
 | Release safeguards | [Audit](research/release-review.md) | Owner review pending |
 
 ## Data and reproducibility
