@@ -38,7 +38,8 @@ The initial full-data benchmark completed twice on GitHub Actions on 2026-12-15.
 
 ## Follow-up experiments
 - [Experiment 002 — integrity audit](research/experiment-002/findings.md): reconciled source counts and uncovered cross-period abstract duplicates and reporting-date limitations.
-- [Experiment 003 — development comparison](research/experiment-003/README.md): prespecified classical model and keyword comparisons with stricter duplicate grouping; no new scoring on original test.
+- [Experiment 003 — development comparison](research/experiment-003/findings.md): similar ranking performance for ordinary and balanced logistic; small numerical run-to-run variation remains unresolved.
+- [Experiment 004 — calibration and uncertainty](research/experiment-004/README.md): development-only calibration and paired group bootstrap; execution pending.
 
 ## Files
 - `safetylens.py`: download, audit, label, group, split, cross-validate, evaluate

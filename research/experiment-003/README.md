@@ -11,4 +11,4 @@ Protocol recorded before execution. The original test results have been seen; no
 
 Run `python compare_models.py`. Outputs are aggregate JSON only; no article texts, IDs or trained weights are uploaded. Software fixtures are not research data.
 
-Status: code and workflow committed; real-data results pending.
+Status: both runs completed. See [findings](findings.md), [push output](push.json) and [manual output](manual.json).

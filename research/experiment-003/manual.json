@@ -1,0 +1,370 @@
+{
+  "cross_period_group_rows_removed": 19,
+  "date_sensitivity": {
+    "excluded_training_rows": 11783,
+    "metrics": {
+      "logistic": {
+        "ap_non_serious": 0.21524831601353842,
+        "ap_serious": 0.9811636725790165,
+        "brier": 0.05057533325420788,
+        "queue_at_target": {
+          "0.95": {
+            "recall": 0.9500180310133429,
+            "review_fraction": 0.9367088607594937,
+            "threshold": 0.9149635206110435
+          },
+          "0.99": {
+            "recall": 0.9900468806346917,
+            "review_fraction": 0.9844834626378114,
+            "threshold": 0.8713188967008428
+          }
+        },
+        "roc_auc": 0.7784169857800773
+      }
+    },
+    "train": {
+      "groups": 19779,
+      "n": 19780,
+      "positive": 18844
+    },
+    "validation": {
+      "groups": 14689,
+      "n": 14694,
+      "positive": 13865
+    }
+  },
+  "development_counts": {
+    "train": {
+      "groups": 31560,
+      "n": 31563,
+      "positive": 30114
+    },
+    "validation": {
+      "groups": 14689,
+      "n": 14694,
+      "positive": 13865
+    }
+  },
+  "development_validation": {
+    "metrics": {
+      "balanced_logistic": {
+        "ap_non_serious": 0.2407565060930533,
+        "ap_serious": 0.9836846879785335,
+        "brier": 0.08668162997545201,
+        "queue_at_target": {
+          "0.95": {
+            "recall": 0.9500180310133429,
+            "review_fraction": 0.9348033210834354,
+            "threshold": 0.4682533706591293
+          },
+          "0.99": {
+            "recall": 0.9900468806346917,
+            "review_fraction": 0.9834626378113516,
+            "threshold": 0.29153187691391674
+          }
+        },
+        "roc_auc": 0.8020808963914918
+      },
+      "complement_nb": {
+        "ap_non_serious": 0.1312488973389706,
+        "ap_serious": 0.9739879258590267,
+        "brier": 0.05556552764673421,
+        "queue_at_target": {
+          "0.95": {
+            "recall": 0.9500180310133429,
+            "review_fraction": 0.9426976997413911,
+            "threshold": 0.9878637958083991
+          },
+          "0.99": {
+            "recall": 0.9900468806346917,
+            "review_fraction": 0.9878862120593439,
+            "threshold": 0.9600875739913903
+          }
+        },
+        "roc_auc": 0.714426681201679
+      },
+      "constant": {
+        "ap_non_serious": 0.05641758540901048,
+        "ap_serious": 0.9435824145909896,
+        "brier": 0.05334508899132268,
+        "queue_at_target": {
+          "0.95": {
+            "recall": 1,
+            "review_fraction": 1,
+            "threshold": 0.9540918163672655
+          },
+          "0.99": {
+            "recall": 1,
+            "review_fraction": 1,
+            "threshold": 0.9540918163672655
+          }
+        },
+        "roc_auc": 0.5
+      },
+      "keywords": {
+        "ap_non_serious": 0.06350331781049455,
+        "ap_serious": 0.9500715963993512,
+        "queue_at_target": {
+          "0.95": {
+            "recall": 1,
+            "review_fraction": 1,
+            "threshold": 0
+          },
+          "0.99": {
+            "recall": 1,
+            "review_fraction": 1,
+            "threshold": 0
+          }
+        },
+        "roc_auc": 0.556600112144638
+      },
+      "logistic": {
+        "ap_non_serious": 0.24680316798457996,
+        "ap_serious": 0.983406144089339,
+        "brier": 0.049573679847600215,
+        "queue_at_target": {
+          "0.95": {
+            "recall": 0.9500180310133429,
+            "review_fraction": 0.9350755410371581,
+            "threshold": 0.9042574339521945
+          },
+          "0.99": {
+            "recall": 0.9900468806346917,
+            "review_fraction": 0.9831223628691983,
+            "threshold": 0.8478104728676413
+          }
+        },
+        "roc_auc": 0.8007033182719634
+      }
+    },
+    "train": {
+      "groups": 31560,
+      "n": 31563,
+      "positive": 30114
+    },
+    "validation": {
+      "groups": 14689,
+      "n": 14694,
+      "positive": 13865
+    }
+  },
+  "near_screen": {
+    "candidate_pairs": 136742,
+    "cross_period_pairs": 0,
+    "discordant_cross_period_pairs": 0,
+    "eligible_abstracts": 65549,
+    "qualifying_pairs": 54,
+    "short_abstracts": 99,
+    "skipped_large_buckets": 0
+  },
+  "rolling_folds": {
+    "2015": {
+      "metrics": {
+        "balanced_logistic": {
+          "ap_non_serious": 0.12305868696854268,
+          "ap_serious": 0.9882039654002923,
+          "brier": 0.07896484790054968,
+          "queue_at_target": {
+            "0.95": {
+              "recall": 0.9501014884979703,
+              "review_fraction": 0.942279471710419,
+              "threshold": 0.5100912432242657
+            },
+            "0.99": {
+              "recall": 0.9900202976995941,
+              "review_fraction": 0.9882602315343225,
+              "threshold": 0.3376842948349909
+            }
+          },
+          "roc_auc": 0.7762966954242922
+        },
+        "complement_nb": {
+          "ap_non_serious": 0.09154746876220006,
+          "ap_serious": 0.9827817961122995,
+          "brier": 0.03574743619650783,
+          "queue_at_target": {
+            "0.95": {
+              "recall": 0.9501014884979703,
+              "review_fraction": 0.9455405185064406,
+              "threshold": 0.994456277998602
+            },
+            "0.99": {
+              "recall": 0.9900202976995941,
+              "review_fraction": 0.9880971791945214,
+              "threshold": 0.9793671782308192
+            }
+          },
+          "roc_auc": 0.7080169790410179
+        },
+        "constant": {
+          "ap_non_serious": 0.03603456709603783,
+          "ap_serious": 0.9639654329039622,
+          "brier": 0.03506554694039142,
+          "queue_at_target": {
+            "0.95": {
+              "recall": 1,
+              "review_fraction": 1,
+              "threshold": 0.9458141279879945
+            },
+            "0.99": {
+              "recall": 1,
+              "review_fraction": 1,
+              "threshold": 0.9458141279879945
+            }
+          },
+          "roc_auc": 0.5
+        },
+        "keywords": {
+          "ap_non_serious": 0.04097088549369147,
+          "ap_serious": 0.9689986593876208,
+          "queue_at_target": {
+            "0.95": {
+              "recall": 1,
+              "review_fraction": 1,
+              "threshold": 0
+            },
+            "0.99": {
+              "recall": 1,
+              "review_fraction": 1,
+              "threshold": 0
+            }
+          },
+          "roc_auc": 0.5605203619909503
+        },
+        "logistic": {
+          "ap_non_serious": 0.11899109924990332,
+          "ap_serious": 0.9887504274390259,
+          "brier": 0.033484666199665364,
+          "queue_at_target": {
+            "0.95": {
+              "recall": 0.9501014884979703,
+              "review_fraction": 0.9437469427686287,
+              "threshold": 0.8979704785974377
+            },
+            "0.99": {
+              "recall": 0.9900202976995941,
+              "review_fraction": 0.9882602315343225,
+              "threshold": 0.840736510894105
+            }
+          },
+          "roc_auc": 0.7797110256614357
+        }
+      },
+      "overlap_groups_excluded": 0,
+      "train": {
+        "groups": 18656,
+        "n": 18658,
+        "positive": 17647
+      },
+      "validation": {
+        "groups": 6133,
+        "n": 6133,
+        "positive": 5912
+      }
+    },
+    "2016": {
+      "metrics": {
+        "balanced_logistic": {
+          "ap_non_serious": 0.11319336059868221,
+          "ap_serious": 0.9897496600344766,
+          "brier": 0.0810214158023915,
+          "queue_at_target": {
+            "0.95": {
+              "recall": 0.9501144164759725,
+              "review_fraction": 0.9422622563496751,
+              "threshold": 0.4810710827946219
+            },
+            "0.99": {
+              "recall": 0.9900839054157132,
+              "review_fraction": 0.9877436503248671,
+              "threshold": 0.28705106646167544
+            }
+          },
+          "roc_auc": 0.7773986157539712
+        },
+        "complement_nb": {
+          "ap_non_serious": 0.06086492096702548,
+          "ap_serious": 0.9820891229694741,
+          "brier": 0.031930393542312085,
+          "queue_at_target": {
+            "0.95": {
+              "recall": 0.9501144164759725,
+              "review_fraction": 0.9466922622563497,
+              "threshold": 0.9913057673649728
+            },
+            "0.99": {
+              "recall": 0.9900839054157132,
+              "review_fraction": 0.9898109864146486,
+              "threshold": 0.9707600793708331
+            }
+          },
+          "roc_auc": 0.6693500933258814
+        },
+        "constant": {
+          "ap_non_serious": 0.032043709391612524,
+          "ap_serious": 0.9679562906083875,
+          "brier": 0.031328494167595804,
+          "queue_at_target": {
+            "0.95": {
+              "recall": 1,
+              "review_fraction": 1,
+              "threshold": 0.9503045460045985
+            },
+            "0.99": {
+              "recall": 1,
+              "review_fraction": 1,
+              "threshold": 0.9503045460045985
+            }
+          },
+          "roc_auc": 0.5
+        },
+        "keywords": {
+          "ap_non_serious": 0.03632521816877936,
+          "ap_serious": 0.9723031592420756,
+          "queue_at_target": {
+            "0.95": {
+              "recall": 1,
+              "review_fraction": 1,
+              "threshold": 0
+            },
+            "0.99": {
+              "recall": 1,
+              "review_fraction": 1,
+              "threshold": 0
+            }
+          },
+          "roc_auc": 0.5587474998857593
+        },
+        "logistic": {
+          "ap_non_serious": 0.10072132770260173,
+          "ap_serious": 0.9894641722487016,
+          "brier": 0.030169539998094994,
+          "queue_at_target": {
+            "0.95": {
+              "recall": 0.9501144164759725,
+              "review_fraction": 0.9440342587123449,
+              "threshold": 0.9049707287003572
+            },
+            "0.99": {
+              "recall": 0.9900839054157132,
+              "review_fraction": 0.9887773183697578,
+              "threshold": 0.8436116396140356
+            }
+          },
+          "roc_auc": 0.771084091715966
+        }
+      },
+      "overlap_groups_excluded": 0,
+      "train": {
+        "groups": 24789,
+        "n": 24791,
+        "positive": 23559
+      },
+      "validation": {
+        "groups": 6771,
+        "n": 6772,
+        "positive": 6555
+      }
+    }
+  }
+}
