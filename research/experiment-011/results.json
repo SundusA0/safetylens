@@ -1,0 +1,29 @@
+{
+  "archive_sha256": "eb7173af04cb97310df48205a0571c378075340ab9a706f5805b1a10e2b46ef9",
+  "counts": {
+    "after_2024_publication_year": 1,
+    "ambiguous_exact_match": 0,
+    "date_compatible_candidate": 100,
+    "missing_or_ambiguous_publication_year": 0,
+    "no_exact_pubmed_match": 71,
+    "pre_2023_publication_year": 28,
+    "unavailable": 0
+  },
+  "distinct_date_compatible_pmids": 100,
+  "distinct_date_compatible_with_title_and_abstract": 85,
+  "distinct_resolved_pmids": 129,
+  "error_types": {},
+  "exact_match_fraction": 0.645,
+  "exact_match_wilson95": [
+    0.5765211307549043,
+    0.7080137245956883
+  ],
+  "failed_batches": 0,
+  "frame_reconciled": true,
+  "frame_size": 2557,
+  "sample_size": 200,
+  "sampling_seed": "safetylens-doi-pilot-v1:",
+  "scope": "Exact identifier metadata resolution only; no citation adjudication, original overlap audit, article labels or model performance",
+  "single_exact_doi_matches": 129,
+  "status": "completed"
+}

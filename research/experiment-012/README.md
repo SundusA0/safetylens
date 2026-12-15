@@ -1,0 +1,15 @@
+# Experiment 012 — full-frame DOI resolution and overlap feasibility
+
+Protocol recorded before execution, following Experiment 011. This is an exhaustive census of the 2,557 single-DOI-only syntactic candidates from the same fixed FDA Q2 2024 archive, not a new performance evaluation. Reuse the exact PubMed ESearch/EFetch resolution algorithm and year/text criteria from Experiment 011. Process every candidate once in lexicographic order. Service errors remain explicit unavailable outcomes; suppress the overall resolution rate if any batches fail. No sampling interval for a full frame. Retain candidate identifiers, publication text and report identifiers only in local memory. Compare repeated metadata for any PMID encountered across batches; exclude inconsistent candidates.
+
+## Overlap checks
+
+Re-download all seven original BioDEX shards at the archived revision and verify each SHA-256 before reading. Reconcile raw publication and report-link counts. Screen date-compatible resolved candidates with title and abstract against **all** raw BioDEX articles and linked reports (not just training) for exact normalized PMID, DOI alias, title, abstract and report-ID overlap. Candidate report IDs are obtained only from the FDA single-DOI-only records comprising the sampling frame. Missing report IDs are flagged conservatively. Count overlapping candidates by reason and union, not by sum.
+
+Apply the same heuristic as Experiment 002: normalized word-trigram sets, 64-bit SimHash with four 16-bit bands, then exact trigram Jaccard >=0.85 among candidates sharing a band. For the cross-source screen, index candidate fingerprints and stream original abstracts; do not skip large buckets. Flag short abstracts that cannot be screened separately. Report possible overlap between candidate publications separately via the original near-duplicate routine (which may skip oversized buckets). The screen is approximate, exact text checks are normalization-dependent, and neither negative matches nor newer dates establish independence. Candidate-candidate grouping and broader report linkage still need to be reconciled.
+
+## Interpretation and limits
+
+No predictions, model fitting, threshold selection, or article-level labels. No fuzzy bibliographic link assignment. Exact DOI resolution does not adjudicate the underlying citation. Report IDs outside the sampling frame, broader cross-quarter case versions, publication-date availability, unresolved identifiers and unobserved report links remain limitations. A single quarter is not a locked label-maturation window for validation. Independent citation review and a preregistered class-specific precision gate remain necessary. The new workflow uploads aggregate JSON only. A failed API batch prevents a complete-frame claim.
+
+Run `python -m pip install -r requirements-calibration.txt`, `python -m pytest -q tests/test_doi_full_audit.py`, then `python doi_full_audit.py`. Allow local disk for original archives and memory for PubMed metadata. No cloud credentials required. Execution pending.
