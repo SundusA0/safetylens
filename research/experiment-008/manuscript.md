@@ -1,6 +1,6 @@
 # SafetyLens: Retrospective evaluation of supervised learning for pharmacovigilance literature prioritization
 
-**Unpublished research report — draft v0.2, 15 December 2026.**  
+**Unpublished research report — draft v0.3, 15 December 2026.**  
 Prepared for the SafetyLens project. Authorship, affiliations, contribution statements and any submission declarations require human review and confirmation. No affiliation with Klick, the dataset authors or regulatory agencies is implied.
 
 ## Abstract
@@ -11,7 +11,7 @@ Prepared for the SafetyLens project. Authorship, affiliations, contribution stat
 
 **Methods:** The BioDEX raw corpus was analyzed at publication level. A positive label indicated at least one linked report with a serious classification; a negative label required all latest linked reports to be explicitly non-serious. A TF-IDF logistic-regression model was selected by five-fold grouped cross-validation and evaluated on a later publication-period test cohort. Validation-derived cutoffs targeted 95% and 99% serious-linked recall. Subsequent exploratory studies audited duplicate relationships and reporting dates, compared alternative models on development data, and assessed sigmoid calibration with 1,000 paired group-bootstrap replicates.
 
-**Results:** The corpus comprised 65,648 publications and 256,240 report links; 94.46% of articles were serious-linked. On the original 19,377-publication test cohort, logistic regression achieved AUROC 0.7565 and average precision 0.9719 versus 0.9300 for a prevalence baseline. The fixed 95% and 99% cutoffs achieved 94.92% and 98.89% recall while prioritizing 93.39% and 98.23% of articles, respectively. A subsequent audit identified three exact-abstract groups and nine heuristic near-duplicate pairs spanning periods. In exploratory 2019 evaluation, sigmoid calibration improved probability scores, but the conditional lower confidence bounds for recall did not reach either nominal target. No compatible independent validation corpus was verified.
+**Results:** The corpus comprised 65,648 publications and 256,240 report links; 94.46% of articles were serious-linked. On the original 19,377-publication test cohort, logistic regression achieved AUROC 0.7565 and average precision 0.9719 versus 0.9300 for a prevalence baseline. The fixed 95% and 99% cutoffs achieved 94.92% and 98.89% recall while prioritizing 93.39% and 98.23% of articles, respectively. A subsequent audit identified three exact-abstract groups and nine heuristic near-duplicate pairs spanning periods. In exploratory 2019 evaluation, sigmoid calibration improved probability scores, but the conditional lower confidence bounds for recall did not reach either nominal target. A separate FDA Q2 2024 feasibility study identified 1,238 provisional publication candidates (1,087 serious-linked and 151 non-serious-linked) after specified overlap checks. Human linkage verification remains pending; no external model evaluation occurred.
 
 **Conclusions:** Lightweight supervised learning shows retrospective ranking signal, but high label prevalence constrains early-queue gains. Neither nominal recall target was attained on the initial held-out cohort. The findings motivate stricter temporal and duplicate controls and independent workflow validation, rather than automatic exclusion or clinical deployment.
 
@@ -68,6 +68,10 @@ Calibration assessment used Brier score, log loss, and fixed ten-bin reliability
 ### 2.6 Reproducibility and research software
 
 Source checksums, aggregate JSON results and dated protocol records are archived in the repository. An independent DuckDB SQL query reconstructs the article-level label from normalized SQLite inputs using window functions and aggregates. It reconciles per-row outcomes with SQLite and year/multiplicity counts with the raw audit. Local Parquet round trips were checked by row counts. The FastAPI dashboard reads a restricted projection of archived aggregate results, with no clinical scoring endpoint. It separates original test results from exploratory development results and displays provenance and limitations. Software tests verify code behavior, not model validity.
+
+### 2.7 Temporal cohort feasibility (Experiments 009–014)
+
+The follow-up feasibility study used the FDA April–June 2024 quarterly XML archive [7] (SHA-256 recorded in Experiment 009), not a new clinical reference standard. The fixed DOI-only frame was defined from explicit identifiers in the literature-reference field. Batched PubMed searches were followed by exact DOI verification in returned metadata. Candidate publication years had to be interpretable and fall within 2023–2024, and title and abstract had to be available. The full frame was screened against all original BioDEX records for PMID, DOI, normalized title/abstract, report ID and heuristic near-abstract overlap. Two passes through the full quarterly archive reconciled all recognized candidate-associated case IDs and their observed versions. The provisional endpoint uses any serious latest observed case, or all explicitly non-serious cases, subject to conservative exclusion flags. These methods do not establish correctness of the source reference, complete ascertainment, or global case-version status. No model was fitted or scored on these records.
 
 ## 3. Results
 
@@ -154,7 +158,26 @@ No conditional lower recall bound clears the corresponding nominal target. The o
 
 All 65,648 publications and 256,240 normalized links reconciled across the verified local warehouse and earlier archived results. Source hashes and Parquet row-count checks passed. The research dashboard passed API, JavaScript and Chromium checks. The BigQuery adapter was implemented but not executed with authenticated cloud credentials.
 
-Candidate external datasets included LiSA, PHEE and PHAEDRA; their sentence- or event-level labels do not establish equivalence to article-level historical linked-report seriousness. No compatible independent labeled cohort was obtained or evaluated. The feasibility review was targeted, not a systematic literature review.
+Candidate external datasets included LiSA, PHEE and PHAEDRA; their sentence- or event-level labels do not establish equivalence to article-level historical linked-report seriousness. No existing compatible independent labeled cohort was obtained or evaluated. A subsequent FDA-based candidate construction study is reported separately below. The feasibility review was targeted, not a systematic literature review.
+
+### 3.6 Post-BioDEX temporal cohort feasibility (Experiments 009–013)
+
+| Stage | Count | Interpretation |
+|---|---:|---|
+| Q2 2024 FDA XML report records | 397,119 | Records, not a population of independent patients |
+| Records containing literature references | 32,789 | Includes unresolved citation strings |
+| Single-DOI-only candidate identifiers | 2,557 | Syntactic candidates |
+| Exact PubMed matches | 1,779 | Metadata resolution, not citation adjudication |
+| Date-compatible distinct PMIDs | 1,474 | Observed publication years in 2023–2024 |
+| Distinct candidates with title and abstract | 1,240 | Potential feature records |
+| Candidates passing specified overlap screens | 1,238 | Two short candidate abstracts excluded |
+| Associated within-quarter case IDs | 2,333 | One observed record per case ID |
+| Provisional serious-linked articles | 1,087 | 87.80% |
+| Provisional non-serious-linked articles | 151 | 12.20% |
+
+The fixed 200-identifier pilot returned 129 exact matches (64.50%; descriptive Wilson 95% interval 57.65%–70.80%). Full-frame resolution succeeded without failed batches. All seven original source hashes and original counts reconciled. The specified cross-source screen identified no exact identifier or text overlap and no qualifying near-abstract pair among 5,205 screened cross-source pairs. 99 short original abstracts could not undergo the heuristic screen. A subsequent rerun reproduced the aggregate resolution and overlap counts, not necessarily identical individual identities in live PubMed metadata. The within-quarter case-version audit identified no additional exclusion flags; the class counts pass a preliminary 100-per-class planning criterion, which is not a formal precision or power analysis. The provisional prevalence differs from the original cohort, but differences in selection and observation window preclude attributing it to temporal drift alone.
+
+These are feasibility findings only. The proposed 150-publication blinded citation review requires two independent qualified humans and has not occurred. A fixed observation window, case deletion/merge and cross-quarter update handling, label ascertainment, publication availability, legal/ethics review and a locked statistical evaluation protocol remain necessary. No external discrimination, calibration or recall results are reported.
 
 ## 4. Discussion
 
@@ -162,7 +185,7 @@ The original model demonstrates ranking signal beyond a prevalence baseline. How
 
 A fixed high-recall threshold missed both targets on the initial test. Calibration improved probability scores but not rankings in the exploratory study, and the paired intervals provide no clear basis for preferring class weighting. Reporting cutoff sensitivity and duplicate discordance emphasize that historically linked labels are not necessarily available, stable or interpretable as prospective outcomes.
 
-The immediate next scientific priority is an independent, appropriately sampled cohort with documented annotation provenance and an aligned endpoint. A prospective study should define article availability, report availability, review ordering, adverse-event relevance and a qualified reviewer's adjudication process. It should compare actual review time, time to first relevant serious case, missed or delayed reports and reviewer agreement. Those measures are proposed, not observed.
+The FDA feasibility study provides a provisional frame for a later same-regulatory-system temporal evaluation. The immediate scientific priority is independent human linkage verification and a locked, appropriately sampled cohort with documented annotation provenance and an aligned endpoint. A prospective study should define article availability, report availability, review ordering, adverse-event relevance and a qualified reviewer's adjudication process. It should compare actual review time, time to first relevant serious case, missed or delayed reports and reviewer agreement. Those measures are proposed, not observed.
 
 ### 4.1 Limitations
 
@@ -188,5 +211,6 @@ SafetyLens provides a reproducible research prototype for retrospective prioriti
 4. BioDEX authors. Raw dataset and source code. https://huggingface.co/datasets/BioDEX/raw_dataset ; https://github.com/KarelDO/BioDEX.
 5. US Food and Drug Administration. openFDA drug adverse event searchable fields. https://open.fda.gov/apis/drug/event/searchable-fields/.
 6. US Food and Drug Administration. openFDA drug adverse event overview. https://open.fda.gov/apis/drug/event/.
+7. US Food and Drug Administration. FAERS quarterly data files, April–June 2024 XML. https://fis.fda.gov/content/Exports/faers_xml_2024q2.zip ; https://www.fda.gov/drugs/fda-adverse-event-monitoring-system-aems/faers-quarterly-data-files-documentation.
 
 *Draft only: not submitted, peer reviewed, or approved for clinical use. Vector figures are included; target-venue formatting, final visual review, reporting-checklist review and author approval remain publication-readiness work.*

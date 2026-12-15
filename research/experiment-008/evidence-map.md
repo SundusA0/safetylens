@@ -10,6 +10,9 @@
 | Warehouse | [Audit](../experiment-006/warehouse_audit.json), [record](../experiment-006/README.md) | Real-data reconciliation passed |
 | Research dashboard | [Initial CI](https://github.com/SundusA0/safetylens/actions/runs/49626433475), [refined CI](https://github.com/SundusA0/safetylens/actions/runs/49627913880) | Four refined API tests and Chromium smoke check passed |
 
+| FDA identifier and temporal cohort feasibility | [009](../experiment-009/pilot.json), [010](../experiment-010/results.json), [011](../experiment-011/results.json), [012](../experiment-012/results.json), [013](../experiment-013/results.json) | Verified aggregate outputs; provisional links/labels only |
+| Human citation verification | [014 protocol](../experiment-014/README.md) | Pending; no human decisions or external scores |
+
 ## Release checklist
 
 - [x] Preserve original test and separate development findings.

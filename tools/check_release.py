@@ -14,6 +14,11 @@ ARCHIVES={
  'research/experiment-003/push.json':'68d6dfdda1c7bf370724a02b180929f8fd9934bd',
  'research/experiment-004/calibration.json':'3748785c14628c2eab3457b316e6186dfb42cf27',
  'research/experiment-006/warehouse_audit.json':'33c440f8d0d4b0822f0b42d2ca3ee7d17543697f',
+ 'research/experiment-009/pilot.json':'e94c59264195739ae3b22d33efee26b3b106521d',
+ 'research/experiment-010/results.json':'4c6dcfecc2ddff0c1f9cf996b2d8ee1c3ce241e8',
+ 'research/experiment-011/results.json':'5185d8a7146a8576da44cd29604e35e18274bee4',
+ 'research/experiment-012/results.json':'4b04ad3e4d9f101f85191d3468870df92b62404a',
+ 'research/experiment-013/results.json':'d64058f24947911553d0159e028fd1b30caa6101',
 }
 BANNED_SUFFIXES=('.pem','.key','.p12','.pfx','.sqlite','.sqlite3','.db','.parquet','.json.gz','.pkl','.pickle','.joblib','.safetensors','.pt','.pth')
 def git(*args,root=ROOT):

@@ -28,6 +28,23 @@ SafetyLens investigates whether lightweight supervised text classifiers can surf
 
 Later comparisons use development data only. The calibrated ordinary logistic model reached 0.8151 AUROC on the exploratory 2019 evaluation, not on a new held-out test. The paired uncertainty analysis does not establish a benefit from class weighting. See the [calibration figures](research/figures/figure-04-calibration.svg) and [cohort composition](research/figures/figure-01-cohort.svg).
 
+## New FDA temporal-cohort feasibility
+
+| Stage | Count | Interpretation |
+|---|---:|---|
+| Q2 2024 FDA XML report records | 397,119 | Records, not a population of independent patients |
+| Records containing literature references | 32,789 | Includes unresolved citation strings |
+| Single-DOI-only candidate identifiers | 2,557 | Syntactic candidates |
+| Exact PubMed matches | 1,779 | Metadata resolution, not citation adjudication |
+| Date-compatible distinct PMIDs | 1,474 | Observed publication years in 2023–2024 |
+| Distinct candidates with title and abstract | 1,240 | Potential feature records |
+| Candidates passing specified overlap screens | 1,238 | Two short candidate abstracts excluded |
+| Associated within-quarter case IDs | 2,333 | One observed record per case ID |
+| Provisional serious-linked articles | 1,087 | 87.80% |
+| Provisional non-serious-linked articles | 151 | 12.20% |
+
+This new cohort is **provisional**, not independently verified or externally evaluated. The [blinded review protocol](research/experiment-014/README.md) and [research handover](docs/research-handover.md) describe the next gates. No model was scored on the new FDA candidates.
+
 ## Architecture
 
 ```mermaid
