@@ -74,7 +74,8 @@ Open http://127.0.0.1:8000/ for the application and http://127.0.0.1:8000/docs f
 | 010 · Citation identifier feasibility | [Protocol](research/experiment-010/README.md) | Verified: 2,620 DOI candidates; 65 date-compatible PMID candidates with abstracts |
 | 011 · Exact DOI resolution pilot | [Protocol](research/experiment-011/README.md) | Verified: 129/200 exact matches; 85 date-compatible with title and abstract |
 | 012 · Full DOI and overlap audit | [Protocol](research/experiment-012/README.md) | Verified: 1,238 candidates pass specified overlap checks |
-| 013 · Provisional case-version labels | [Protocol](research/experiment-013/README.md) | Implementation; execution pending, not external validation |
+| 013 · Provisional case-version labels | [Protocol](research/experiment-013/README.md) | Verified: 1,087 positive / 151 negative provisional labels; no external validation |
+| 014 · Blinded citation review | [Protocol](research/experiment-014/README.md) | Human review pending; local-only tool implemented |
 | Release safeguards | [Audit](research/release-review.md) | Owner review pending |
 
 ## Data and reproducibility

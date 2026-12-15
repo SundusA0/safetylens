@@ -1,0 +1,33 @@
+{
+  "archive_sha256": "eb7173af04cb97310df48205a0571c378075340ab9a706f5805b1a10e2b46ef9",
+  "candidate_articles": 1238,
+  "case_counts": {
+    "associated_cases": 2333,
+    "cases_with_consistent_latest_observed_record": 2333,
+    "cases_with_multiple_records": 0
+  },
+  "exclusion_reason_counts": {
+    "additional_original_case_overlap": 0,
+    "ambiguous_reference": 0,
+    "invalid_case_version": 0,
+    "latest_reference_missing_or_ambiguous": 0,
+    "latest_seriousness_unknown_or_conflicting": 0,
+    "missing_case_id": 0,
+    "no_eligible_observed_case": 0,
+    "shared_case": 0,
+    "within_candidate_exact_collision": 0
+  },
+  "external_evaluation_authorized": false,
+  "human_citation_review_completed": false,
+  "planning_gate_100_per_class": true,
+  "provisional_labels": {
+    "negative": 151,
+    "positive": 1087
+  },
+  "quarter_record_count": 397119,
+  "records_referencing_candidates": 2333,
+  "resolution_and_overlap_aggregate_reconciled": true,
+  "scope": "Provisional same-quarter labels from syntactic links only; human citation review, complete observation window and independent evaluation pending",
+  "union_excluded_candidates": 0,
+  "verified_original_hashes": 7
+}

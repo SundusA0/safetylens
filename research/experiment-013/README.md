@@ -16,4 +16,4 @@ Exact identifier resolution is not the same as verifying the intended cited work
 A fixed multi-quarter observation window, ascertainment of superseding/deleted/merged case records, publication availability, broader reference coverage, formal class-specific precision planning, data rights and ethics review remain unresolved. The cohort is enriched for resolvable DOI-linked reports; it cannot represent all literature or all FAERS cases.
 
 ## Execution
-`python -m pip install -r requirements-calibration.txt`, `python -m pytest -q tests/test_provisional_labels.py`, `python provisional_labels.py`. Only aggregate JSON uploaded. No model artifact or case-level output. Status: implementation pending execution.
+`python -m pip install -r requirements-calibration.txt`, `python -m pytest -q tests/test_provisional_labels.py`, `python provisional_labels.py`. Only aggregate JSON uploaded. No model artifact or case-level output. Status: verified; [findings](findings.md), [aggregate output](results.json). Next: [Experiment 014](../experiment-014/README.md).
