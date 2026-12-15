@@ -1,0 +1,34 @@
+name: BioDEX integrity audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - research_audit.py
+      - tests/test_research_audit.py
+      - .github/workflows/integrity.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python research_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: biodex-integrity-aggregate
+          path: results/integrity_audit.json
+          if-no-files-found: ignore
