@@ -97,7 +97,7 @@ The [original protocol](research/experiment-001/README.md) and follow-up protoco
 
 ## Responsible release
 
-This repository remains private. No public license grant or clinical deployment is authorized. See [data usage](DATA_USAGE.md), [security](SECURITY.md), [release review](research/release-review.md) and [manuscript evidence map](research/experiment-008/evidence-map.md). Do not redistribute raw articles, report records, identifiers or learned weights. Independent validation, prospective utility, code licensing and full historical log/privacy review remain open.
+This repository remains private. No public license grant or clinical deployment is authorized. See [data usage](DATA_USAGE.md), [security](SECURITY.md), [release review](research/release-review.md), [supplemental log review](docs/release-log-review.md) and [manuscript evidence map](research/experiment-008/evidence-map.md). Do not redistribute raw articles, report records, identifiers or learned weights. Independent validation, prospective utility, code licensing and full historical log/privacy review remain open.
 
 AI assistance was used in research planning, implementation, analysis summaries and manuscript drafting; the project owner must verify and take responsibility for disseminated work. Courtesy of the U.S. National Library of Medicine; no endorsement is implied and the historical resource does not reflect its most current or accurate data.
 
