@@ -70,6 +70,7 @@ Open http://127.0.0.1:8000/ for the application and http://127.0.0.1:8000/docs f
 | 006 · SQL warehouse | [Verification](research/experiment-006/README.md) | Local cross-engine reconciliation passed |
 | 007 · Dashboard/API | [Application guide](dashboard/README.md) | API and Chromium tests passed |
 | 008 · Research report | [Manuscript](research/experiment-008/manuscript.md) | Unpublished draft |
+| 009 · Post-BioDEX temporal cohort feasibility | [Pilot protocol](research/experiment-009/README.md) | Implementation; citation yield unverified |
 | Release safeguards | [Audit](research/release-review.md) | Owner review pending |
 
 ## Data and reproducibility
@@ -89,7 +90,7 @@ python -m pytest -q
 node tools/build_figures.cjs --check
 ```
 
-The [integrated release workflow](https://github.com/SundusA0/safetylens/actions/runs/49629271118) passed 27 tests, Chromium validation, dependency consistency and a known-vulnerability scan of the pinned environment on 15 December 2026. The optional BigQuery dependency is outside that scan. The figure check is newly implemented and awaits its own CI verification.
+The [integrated release workflow](https://github.com/SundusA0/safetylens/actions/runs/49629271118) passed 27 tests, Chromium validation, dependency consistency and a known-vulnerability scan of the pinned environment on 15 December 2026. The optional BigQuery dependency is outside that scan. The [follow-up workflow](https://github.com/SundusA0/safetylens/actions/runs/49629991594) also passed figure reproducibility, SVG validation and browser checks.
 
 ### Reproduce research experiments
 
