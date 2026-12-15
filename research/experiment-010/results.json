@@ -1,0 +1,37 @@
+{
+  "archive_sha256": "eb7173af04cb97310df48205a0571c378075340ab9a706f5805b1a10e2b46ef9",
+  "counts": {
+    "both": 103,
+    "doi_only": 4273,
+    "literature_records": 32789,
+    "multiple_doi_records": 5,
+    "neither": 28409,
+    "pmid_only": 4,
+    "report_records": 397119,
+    "single_doi_only_records": 4268,
+    "single_doi_records": 4371,
+    "single_pmid_records": 107
+  },
+  "pilot_reconciliation": true,
+  "pubmed_metadata": {
+    "counts": {
+      "after_2024_publication_year": 1,
+      "date_compatible_candidate": 69,
+      "duplicate_response": 0,
+      "missing_or_ambiguous_publication_year": 0,
+      "pre_2023_publication_year": 9,
+      "unresolved_or_non_journal_article": 0
+    },
+    "date_compatible_with_abstract": 65,
+    "requested_unique_pmids": 79,
+    "status": "completed"
+  },
+  "scope": "Syntactic identifier yield and publication-year feasibility only; no adjudicated links, independence, article labels or model scores",
+  "single_doi_only_record_seriousness": {
+    "1": 3819,
+    "2": 449,
+    "unknown": 0
+  },
+  "unique_doi_candidates": 2620,
+  "unique_single_doi_only_candidates": 2557
+}

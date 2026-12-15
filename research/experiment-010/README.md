@@ -12,4 +12,4 @@ If the candidate yield warrants expansion, lock a new multi-quarter protocol, re
 
 References: [PubMed help](https://pubmed.ncbi.nlm.nih.gov/help/), [NCBI E-utilities parameters](https://www.ncbi.nlm.nih.gov/sites/books/NBK25499/), [Hung et al.](https://doi.org/10.1002/pds.5555). Original quarter provenance: [Experiment 009](../experiment-009/README.md).
 
-Run `python -m pytest -q tests/test_citation_feasibility.py` and `python citation_feasibility.py`. Only aggregate JSON under results/ is uploaded. Status: implementation, execution pending.
+Run `python -m pytest -q tests/test_citation_feasibility.py` and `python citation_feasibility.py`. Only aggregate JSON under results/ is uploaded. Status: verified run; [findings](findings.md) and [aggregate result](results.json). Follow-up [Experiment 011](../experiment-011/README.md) evaluates exact DOI resolution in a fixed sample.

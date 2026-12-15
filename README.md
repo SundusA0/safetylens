@@ -71,7 +71,8 @@ Open http://127.0.0.1:8000/ for the application and http://127.0.0.1:8000/docs f
 | 007 · Dashboard/API | [Application guide](dashboard/README.md) | API and Chromium tests passed |
 | 008 · Research report | [Manuscript](research/experiment-008/manuscript.md) | Unpublished draft |
 | 009 · Post-BioDEX temporal cohort feasibility | [Pilot protocol](research/experiment-009/README.md) | Verified: 79 unique explicit PMID candidates |
-| 010 · Citation identifier feasibility | [Protocol](research/experiment-010/README.md) | DOI yield and PubMed metadata pending |
+| 010 · Citation identifier feasibility | [Protocol](research/experiment-010/README.md) | Verified: 2,620 DOI candidates; 65 date-compatible PMID candidates with abstracts |
+| 011 · Exact DOI resolution pilot | [Protocol](research/experiment-011/README.md) | 200-candidate feasibility sample; execution pending |
 | Release safeguards | [Audit](research/release-review.md) | Owner review pending |
 
 ## Data and reproducibility

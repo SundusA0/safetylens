@@ -1,0 +1,15 @@
+# Experiment 011 — exact DOI resolution pilot
+
+Protocol fixed before execution on 2026-12-15. No model fitting, predictions, article-level label aggregation or threshold selection.
+
+**Sampling frame:** the 2,557 unique single-DOI-only syntactic candidates in the fixed Q2 2024 FDA archive. Reconcile that frame against Experiment 010. Select the first 200 by SHA-256 of UTF-8 string `safetylens-doi-pilot-v1:` plus normalized DOI (ties ordered lexically). Sampling is deterministic and independent of report seriousness and article metadata; no identifiers are exported. This is a feasibility sample, not a powered external performance evaluation.
+
+**Resolution:** query PubMed ESearch in batches of 15 quoted DOI strings using the documented [lid] Location ID field, then EFetch returned PMIDs in batches of 50. Require a case-insensitive exact DOI in the returned article's ArticleIdList or valid DOI ELocationID. A search result alone does not count as a match. Multiple distinct PMIDs sharing the exact DOI are ambiguous. Missing candidates are not proof a DOI is invalid; PubMed coverage and search indexing are incomplete. Reject truncated searches and incomplete or duplicate response sets rather than count them as no matches. Bound requests, response sizes and retries. Only public bibliographic identifiers go to NCBI; no report IDs, seriousness, raw references or narratives leave the local runner.
+
+**Date and text:** use the Experiment 010 publication-year criterion (all interpretable observed year fields, earliest >=2023, latest <=2024). For exactly resolved candidates, count nonempty abstracts and titles. This criterion does not establish availability by the Q2 reporting date. The sample will report both DOI counts and distinct resolved PMID counts to disclose possible aliasing.
+
+**Statistics:** report exact single-match yield among all 200 sampled identifiers, a descriptive Wilson 95% interval, and separate outcomes for unresolvable, ambiguous and date-compatible identifiers. If a batch is unavailable, explicitly report failed batches and suppress the full-sample yield/interval; never recode a service failure as no match. No projection of the usable article cohort from the sample until links and overlap are audited.
+
+**Next gates:** verify that extracted identifiers refer to the intended publications, independently assess linkage precision, disambiguate multi-reference reports, reconcile report/case versions and date eligibility, establish a fixed multi-quarter observation window, screen all original BioDEX identifiers/text for overlap, and assess adequate class-specific sample sizes before scoring. An exact DOI match verifies metadata resolution, not the correctness of the FDA citation or the label.
+
+Sources: [PubMed search field help](https://pubmed.ncbi.nlm.nih.gov/help/#search-tags); [NCBI E-utilities parameters](https://www.ncbi.nlm.nih.gov/sites/books/NBK25499/). Run `python -m pytest -q tests/test_doi_resolution.py` then `python doi_resolution.py`. Output is aggregate-only JSON. Status: implementation pending execution.

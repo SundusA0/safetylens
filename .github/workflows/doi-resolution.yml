@@ -1,0 +1,30 @@
+name: FDA exact DOI resolution pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - doi_resolution.py
+      - tests/test_doi_resolution.py
+      - .github/workflows/doi-resolution.yml
+permissions:
+  contents: read
+jobs:
+  doi-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pytest==9.2.0
+      - run: python -m pytest -q tests/test_doi_resolution.py
+      - run: python doi_resolution.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doi-resolution-aggregate
+          path: results/doi_resolution.json
+          if-no-files-found: error
