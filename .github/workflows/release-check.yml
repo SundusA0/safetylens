@@ -36,6 +36,8 @@ jobs:
       - run: pip check
       - run: python tools/check_release.py
       - run: python -m pytest -q
+      - run: node tools/build_figures.cjs --check
+      - run: python -c "from pathlib import Path; import xml.etree.ElementTree as E; files=list(Path('research/figures').glob('*.svg')); assert len(files)==4; [E.parse(p) for p in files]"
       - run: node --check dashboard/static/app.js
       - run: python -m playwright install --with-deps chromium
       - run: python -m dashboard.browser_check

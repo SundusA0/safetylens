@@ -13,7 +13,7 @@ All seven archived result JSON files were compared with their original archive c
 | Dependency management | Warehouse and calibration versions pinned; recorded successful dashboard versions retained in a separate tested requirements file |
 | Integrated testing | Previously separate test environments; new workflow runs the combined suite and Chromium check without source downloads or model fitting |
 | Original test preservation | Historical benchmark now manual dispatch only, avoiding automatic test reruns on code edits |
-| Advisory scan | New dependency-advisory job; results pending; not a complete supply-chain audit |
+| Advisory scan | Dependency-advisory job passed with no known vulnerabilities found in the scanned pinned requirements; not a complete supply-chain audit |
 | Data license | Upstream mixed terms verified; attribution, non-redistribution boundaries and owner review documented in DATA_USAGE.md |
 | Security posture | Local research server only; SECURITY.md documents limitations |
 | Source-code license | No license selected; owner decision pending |
@@ -26,4 +26,4 @@ Review all retained logs and artifacts (GitHub documents that these become visib
 
 Sources: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility ; https://github.com/KarelDO/BioDEX#data-license ; https://www.nlm.nih.gov/databases/download.html ; https://www.nlm.nih.gov/databases/download/terms_and_conditions.html .
 
-Status: remediation committed; integrated and advisory workflow results pending. Repository remains private; no visibility change, license grant or submission authorized.
+Status: integrated and dependency-advisory jobs passed on 2026-12-15 ([workflow](https://github.com/SundusA0/safetylens/actions/runs/49629271118)). 27 tests passed (one warning); Chromium smoke check and pip check passed; 66 tracked paths, zero prohibited paths, seven original archives unchanged. The advisory scan did not cover the optional unexecuted BigQuery dependency environment. This is a point-in-time result, not security clearance. Repository remains private; no visibility change, license grant or submission authorized.

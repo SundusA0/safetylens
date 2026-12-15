@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="410" viewBox="0 0 960 410" role="img" aria-labelledby="title desc"><title id="title">Development comparison of five models</title><desc id="desc">Two bar panels show AUROC and non-serious average precision, with different labeled scales. Higher values indicate stronger discrimination.</desc><rect width="960" height="410" fill="#fff"/><g font-family="Arial, Helvetica, sans-serif"><text x="34" y="35" font-size="24" fill="#202c36" text-anchor="start" font-weight="700">C. Comparative model discrimination</text>
+<text x="34" y="61" font-size="15" fill="#53636e" text-anchor="start">Experiment 003 · exploratory development validation, 2018–2019 · n = 14,694</text>
+<text x="215" y="94" font-size="16" fill="#202c36" text-anchor="start" font-weight="700">ROC-AUC</text>
+<line x1="215" y1="110" x2="215" y2="325" stroke="#dce3e8" stroke-width="1"/>
+<text x="215" y="348" font-size="12" fill="#53636e" text-anchor="middle">0.00</text>
+<line x1="292.5" y1="110" x2="292.5" y2="325" stroke="#dce3e8" stroke-width="1"/>
+<text x="292.5" y="348" font-size="12" fill="#53636e" text-anchor="middle">0.25</text>
+<line x1="370" y1="110" x2="370" y2="325" stroke="#dce3e8" stroke-width="1"/>
+<text x="370" y="348" font-size="12" fill="#53636e" text-anchor="middle">0.50</text>
+<line x1="447.5" y1="110" x2="447.5" y2="325" stroke="#dce3e8" stroke-width="1"/>
+<text x="447.5" y="348" font-size="12" fill="#53636e" text-anchor="middle">0.75</text>
+<line x1="525" y1="110" x2="525" y2="325" stroke="#dce3e8" stroke-width="1"/>
+<text x="525" y="348" font-size="12" fill="#53636e" text-anchor="middle">1.00</text>
+<rect x="215" y="122" width="155" height="21" fill="#315b8a"/>
+<text x="376" y="137" font-size="13" fill="#202c36" text-anchor="start" font-weight="700">0.5000</text>
+<text x="34" y="137" font-size="15" fill="#202c36" text-anchor="start">Prevalence</text>
+<rect x="215" y="162" width="172.54603476483777" height="21" fill="#315b8a"/>
+<text x="393.54603476483777" y="177" font-size="13" fill="#202c36" text-anchor="start" font-weight="700">0.5566</text>
+<text x="34" y="177" font-size="15" fill="#202c36" text-anchor="start">Keyword count</text>
+<rect x="215" y="202" width="221.47227117252044" height="21" fill="#315b8a"/>
+<text x="442.47227117252044" y="217" font-size="13" fill="#202c36" text-anchor="start" font-weight="700">0.7144</text>
+<text x="34" y="217" font-size="15" fill="#202c36" text-anchor="start">Complement NB</text>
+<rect x="215" y="242" width="248.2180286643087" height="21" fill="#176f78"/>
+<text x="469.2180286643087" y="257" font-size="13" fill="#202c36" text-anchor="start" font-weight="700">0.8007</text>
+<text x="34" y="257" font-size="15" fill="#202c36" text-anchor="start">Logistic</text>
+<rect x="215" y="282" width="248.64507788136245" height="21" fill="#315b8a"/>
+<text x="469.64507788136245" y="297" font-size="13" fill="#202c36" text-anchor="start" font-weight="700">0.8021</text>
+<text x="34" y="297" font-size="15" fill="#202c36" text-anchor="start">Weighted logistic</text>
+<text x="610" y="94" font-size="16" fill="#202c36" text-anchor="start" font-weight="700">Non-serious average precision</text>
+<line x1="610" y1="110" x2="610" y2="325" stroke="#dce3e8" stroke-width="1"/>
+<text x="610" y="348" font-size="12" fill="#53636e" text-anchor="middle">0.00</text>
+<line x1="703.3333333333334" y1="110" x2="703.3333333333334" y2="325" stroke="#dce3e8" stroke-width="1"/>
+<text x="703.3333333333334" y="348" font-size="12" fill="#53636e" text-anchor="middle">0.10</text>
+<line x1="796.6666666666667" y1="110" x2="796.6666666666667" y2="325" stroke="#dce3e8" stroke-width="1"/>
+<text x="796.6666666666667" y="348" font-size="12" fill="#53636e" text-anchor="middle">0.20</text>
+<line x1="890" y1="110" x2="890" y2="325" stroke="#dce3e8" stroke-width="1"/>
+<text x="890" y="348" font-size="12" fill="#53636e" text-anchor="middle">0.30</text>
+<rect x="610" y="122" width="52.65641304840983" height="21" fill="#315b8a"/>
+<text x="668.6564130484098" y="137" font-size="13" fill="#202c36" text-anchor="start" font-weight="700">0.0564</text>
+<rect x="610" y="162" width="59.26976328979492" height="21" fill="#315b8a"/>
+<text x="675.2697632897949" y="177" font-size="13" fill="#202c36" text-anchor="start" font-weight="700">0.0635</text>
+<rect x="610" y="202" width="122.49897084970587" height="21" fill="#315b8a"/>
+<text x="738.4989708497059" y="217" font-size="13" fill="#202c36" text-anchor="start" font-weight="700">0.1312</text>
+<rect x="610" y="242" width="230.34962345227473" height="21" fill="#176f78"/>
+<text x="846.3496234522747" y="257" font-size="13" fill="#202c36" text-anchor="start" font-weight="700">0.2468</text>
+<rect x="610" y="282" width="224.70607235351645" height="21" fill="#315b8a"/>
+<text x="840.7060723535164" y="297" font-size="13" fill="#202c36" text-anchor="start" font-weight="700">0.2408</text>
+<text x="34" y="387" font-size="14" fill="#53636e" text-anchor="start">Different axis ranges shown explicitly. Estimates are descriptive; no comparative test intervals in this experiment.</text></g></svg>

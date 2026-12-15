@@ -1,6 +1,6 @@
 # SafetyLens: Retrospective evaluation of supervised learning for pharmacovigilance literature prioritization
 
-**Unpublished research report — draft v0.1, 15 December 2026.**  
+**Unpublished research report — draft v0.2, 15 December 2026.**  
 Prepared for the SafetyLens project. Authorship, affiliations, contribution statements and any submission declarations require human review and confirmation. No affiliation with Klick, the dataset authors or regulatory agencies is implied.
 
 ## Abstract
@@ -81,12 +81,20 @@ The original cohort included 65,648 publications dated 1968–2022 and 256,240 l
 | validation | 2018–2019 | 14,697 | 13,867 | 94.35% |
 | test | 2020–2022 | 19,377 | 18,020 | 93.00% |
 
+![Original cohort composition](../figures/figure-01-cohort.svg)
+
+**Figure 1.** Publication counts and historical seriousness-label prevalence by original split. The cohort contains only known safety-linked literature.
+
 The selected regularization parameter was C=1. Mean grouped cross-validated AP was 0.9875; validation AUROC was 0.8003. Test AUROC was 0.7565 and test AP 0.9719, compared with AUROC 0.5000 and AP 0.9300 for prevalence alone. Test Brier scores were 0.0620 and 0.0657, respectively. High AP partly reflects the strongly positive-enriched cohort and should be interpreted alongside its baseline.
 
 | Nominal recall | Fixed-cutoff test recall | Fixed-cutoff priority queue | Precision | Retrospective queue at target |
 |---|---:|---:|---:|---:|
 | 95.00% | 94.92% | 93.39% | 94.51% | 93.51% |
 | 99.00% | 98.89% | 98.23% | 93.62% | 98.38% |
+
+![Original held-out fixed threshold results](../figures/figure-02-frozen-test.svg)
+
+**Figure 2.** Observed recall and priority queue share at validation-selected cutoffs. Horizontal axis starts at 85%; all articles remain subject to review.
 
 Neither nominal target was reached by the corresponding fixed threshold. The 95% cutoff prioritized 93.39% of the test cohort for 94.92% observed recall, versus 93.39% expected under random ordering at that fraction. This is a descriptive difference, not a measured reduction in total review work. Two original runs produced identical aggregate JSON.
 
@@ -110,6 +118,10 @@ Stricter components excluded 19 publications across the original periods. In the
 | Logistic | 0.8007 | 0.9834 | 0.2468 | 0.0496 | 93.51% |
 | Weighted logistic | 0.8021 | 0.9837 | 0.2408 | 0.0867 | 93.48% |
 
+![Development model comparison](../figures/figure-03-model-comparison.svg)
+
+**Figure 3.** AUROC and non-serious average precision in the exploratory 2018–2019 development cohort. The two panels have different explicitly labeled axis ranges.
+
 Class weighting did not meaningfully improve the retrospective queue fraction over ordinary logistic regression, and its raw Brier score was worse. The two chronological development folds were retained in the aggregate outputs. The restricted-date training analysis excluded 11,783 of 31,563 training publications; AUROC for ordinary logistic regression declined to 0.7784. This difference may reflect sample restriction and composition as well as timing; it does not isolate a causal effect of reporting delay.
 
 Two comparison runs agreed on cohort counts but not exactly on numerical outputs. The largest observed AUROC discrepancy was approximately 0.00136 and the largest threshold discrepancy was approximately 0.01016. The recorded package versions matched. The cause remains unresolved; both outputs are archived separately.
@@ -131,6 +143,10 @@ Sigmoid calibration reduced Brier score for both models, notably for the weighte
 | Logistic | 99.00% | 99.05% (98.82%–99.27%) | 98.22% (97.94%–98.51%) |
 | Weighted logistic | 95.00% | 94.89% (94.36%–95.39%) | 92.88% (92.26%–93.42%) |
 | Weighted logistic | 99.00% | 99.02% (98.80%–99.26%) | 98.29% (98.00%–98.58%) |
+
+![Calibration and conditional uncertainty](../figures/figure-04-calibration.svg)
+
+**Figure 4.** Raw and sigmoid-calibrated Brier scores and paired-group-bootstrap-derived marginal recall intervals at fixed thresholds. The right panel starts at 94% recall. Intervals condition on fitted models and cutoffs.
 
 No conditional lower recall bound clears the corresponding nominal target. The ordinary model is a provisional simpler candidate for independent study, not a validated clinical model. One completed calibration run was verified; exact repeatability has not been established.
 
@@ -173,4 +189,4 @@ SafetyLens provides a reproducible research prototype for retrospective prioriti
 5. US Food and Drug Administration. openFDA drug adverse event searchable fields. https://open.fda.gov/apis/drug/event/searchable-fields/.
 6. US Food and Drug Administration. openFDA drug adverse event overview. https://open.fda.gov/apis/drug/event/.
 
-*Draft only: not submitted, peer reviewed, or approved for clinical use. Figures, reporting-checklist review and author approval remain publication-readiness work.*
+*Draft only: not submitted, peer reviewed, or approved for clinical use. Vector figures are included; target-venue formatting, final visual review, reporting-checklist review and author approval remain publication-readiness work.*

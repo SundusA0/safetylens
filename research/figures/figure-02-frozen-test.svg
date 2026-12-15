@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="title desc"><title id="title">Fixed-threshold results on the original test</title><desc id="desc">At the 95% target observed recall is 94.92% and queue fraction 93.39%; at the 99% target recall is 98.89% and queue fraction 98.23%. Truncated axis is explicitly labeled.</desc><rect width="960" height="460" fill="#fff"/><g font-family="Arial, Helvetica, sans-serif"><text x="34" y="35" font-size="24" fill="#202c36" text-anchor="start" font-weight="700">B. High-recall queue performance</text>
+<text x="34" y="61" font-size="15" fill="#53636e" text-anchor="start">Experiment 001 · original held-out test · n = 19,377</text>
+<line x1="215" y1="97" x2="215" y2="338" stroke="#dce3e8" stroke-width="1"/>
+<text x="215" y="358" font-size="14" fill="#53636e" text-anchor="middle">85%</text>
+<line x1="413.3333333333335" y1="97" x2="413.3333333333335" y2="338" stroke="#dce3e8" stroke-width="1"/>
+<text x="413.3333333333335" y="358" font-size="14" fill="#53636e" text-anchor="middle">90%</text>
+<line x1="611.6666666666665" y1="97" x2="611.6666666666665" y2="338" stroke="#dce3e8" stroke-width="1"/>
+<text x="611.6666666666665" y="358" font-size="14" fill="#53636e" text-anchor="middle">95%</text>
+<line x1="810.0000000000001" y1="97" x2="810.0000000000001" y2="338" stroke="#dce3e8" stroke-width="1"/>
+<text x="810.0000000000001" y="358" font-size="14" fill="#53636e" text-anchor="middle">100%</text>
+<text x="34" y="141" font-size="16" fill="#202c36" text-anchor="start" font-weight="700">Nominal 95%</text>
+<line x1="611.6666666666665" y1="107" x2="611.6666666666665" y2="207" stroke="#a85b23" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="215" y1="135" x2="608.3647798742137" y2="135" stroke="#176f78" stroke-width="4"/>
+<circle cx="608.3647798742137" cy="135" r="5" fill="#176f78" stroke="#176f78" stroke-width="2"/>
+<text x="599.3647798742137" y="125" font-size="15" fill="#176f78" text-anchor="end" font-weight="700">94.92%</text>
+<line x1="215" y1="171" x2="547.9711341624951" y2="171" stroke="#315b8a" stroke-width="4"/>
+<circle cx="547.9711341624951" cy="171" r="5" fill="#ffffff" stroke="#315b8a" stroke-width="2"/>
+<text x="538.9711341624951" y="190" font-size="15" fill="#315b8a" text-anchor="end" font-weight="700">93.39%</text>
+<text x="34" y="269" font-size="16" fill="#202c36" text-anchor="start" font-weight="700">Nominal 99%</text>
+<line x1="770.3333333333334" y1="235" x2="770.3333333333334" y2="335" stroke="#a85b23" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="215" y1="263" x2="765.9748427672956" y2="263" stroke="#176f78" stroke-width="4"/>
+<circle cx="765.9748427672956" cy="263" r="5" fill="#176f78" stroke="#176f78" stroke-width="2"/>
+<text x="756.9748427672956" y="253" font-size="15" fill="#176f78" text-anchor="end" font-weight="700">98.89%</text>
+<line x1="215" y1="299" x2="739.7844523576061" y2="299" stroke="#315b8a" stroke-width="4"/>
+<circle cx="739.7844523576061" cy="299" r="5" fill="#ffffff" stroke="#315b8a" stroke-width="2"/>
+<text x="730.7844523576061" y="318" font-size="15" fill="#315b8a" text-anchor="end" font-weight="700">98.23%</text>
+<text x="510" y="382" font-size="14" fill="#53636e" text-anchor="middle">Fraction (axis starts at 85%)</text>
+<circle cx="220" cy="414" r="5" fill="#176f78" stroke="#176f78" stroke-width="2"/>
+<text x="234" y="419" font-size="14" fill="#202c36" text-anchor="start">Observed recall</text>
+<circle cx="410" cy="414" r="5" fill="#ffffff" stroke="#315b8a" stroke-width="2"/>
+<text x="424" y="419" font-size="14" fill="#202c36" text-anchor="start">Priority queue</text>
+<line x1="600" y1="414" x2="622" y2="414" stroke="#a85b23" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="632" y="419" font-size="14" fill="#202c36" text-anchor="start">Nominal target</text>
+<text x="34" y="444" font-size="14" fill="#53636e" text-anchor="start">Both fixed cutoffs missed their targets; all articles still require review.</text></g></svg>

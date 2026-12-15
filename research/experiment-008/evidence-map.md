@@ -20,7 +20,8 @@
 - [ ] Audit full source licensing and dependencies; decide whether public code/data redistribution is permitted.
 - [ ] Complete full-history, log/artifact, security and rights review. Initial bounded review and remediation: [release review](../release-review.md).
 - [ ] Confirm authorship, affiliations, contributions, funding, competing interests, AI disclosure and ethics requirements.
-- [ ] Produce figures and complete reporting checklist appropriate to target venue.
+- [x] Generate four vector figures from archived JSON.
+- [ ] Confirm target-venue figure formatting, visual proofing and reporting checklist.
 - [ ] Investigate Experiment 003 numerical variation; repeat calibration if making repeatability claims.
 - [ ] Obtain independent compatible labels and prospective workflow evidence before external-validity or utility claims.
 
