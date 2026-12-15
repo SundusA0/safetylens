@@ -1,0 +1,33 @@
+name: BioDEX benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test-and-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python safetylens.py
+      - name: Upload aggregate results only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: biodex-aggregate-results
+          path: |
+            results/audit.json
+            results/metrics.json
+          if-no-files-found: ignore
