@@ -34,7 +34,7 @@ The full run needs internet access, disk space for the original 305 MB compresse
 - Retrospective publication-year separation is not a prospective regulatory simulation: report dates and indexing dates can lag publication, and the historical corpus is selected by known safety report linkage. A deployment simulation needs as-of report availability, independently sampled literature and workflow validation.
 
 ## Status
-The initial full-data benchmark completed twice on GitHub Actions on 2026-12-15. Both runs produced identical aggregate metrics and all six software tests passed. See [Experiment 001](research/experiment-001/README.md) for the fixed research record, exact aggregate outputs and limitations. The initial model has modest queue prioritization benefit in a strongly imbalanced, safety-linked cohort; the validation-selected thresholds did not reach their target recall on held-out data. No clinical, workflow time-saving or external generalizability claim. The local analytics warehouse has been verified; BigQuery execution, external validation and prospective evaluation remain outstanding. The research dashboard and API are implemented, with CI verification pending. Research validity takes precedence over portfolio or recruitment goals.
+The initial full-data benchmark completed twice on GitHub Actions on 2026-12-15. Both runs produced identical aggregate metrics and all six software tests passed. See [Experiment 001](research/experiment-001/README.md) for the fixed research record, exact aggregate outputs and limitations. The initial model has modest queue prioritization benefit in a strongly imbalanced, safety-linked cohort; the validation-selected thresholds did not reach their target recall on held-out data. No clinical, workflow time-saving or external generalizability claim. The local analytics warehouse has been verified; BigQuery execution, external validation and prospective evaluation remain outstanding. The original research dashboard and API passed CI and local macOS execution; the refined dashboard awaits CI. Research validity takes precedence over portfolio or recruitment goals.
 
 ## Follow-up experiments
 - [Experiment 002 — integrity audit](research/experiment-002/findings.md): reconciled source counts and uncovered cross-period abstract duplicates and reporting-date limitations.
@@ -43,7 +43,7 @@ The initial full-data benchmark completed twice on GitHub Actions on 2026-12-15.
 - [Experiment 005 — external evidence feasibility](research/experiment-005/README.md): candidate review completed; compatible independent labeled data not yet verified.
 
 - [Experiment 006 — analytics warehouse](research/experiment-006/README.md): verified SQL cross-engine reconciliation and local Parquet counts; authenticated BigQuery execution pending.
-- [Experiment 007 — research dashboard and API](dashboard/README.md): interactive aggregate evidence explorer, CI verification pending.
+- [Experiment 007 — research dashboard and API](dashboard/README.md): interactive aggregate evidence explorer; original API and browser checks passed, refined UI validation pending.
 
 ## Files
 - `safetylens.py`: download, audit, label, group, split, cross-validate, evaluate

@@ -24,6 +24,17 @@ def main():
             assert page.locator('#years tr').count()==len([x for x in d['cohort']['years'] if x['year']>=2013])
             page.select_option('#year-filter','1968')
             assert page.locator('#years tr').count()==len(d['cohort']['years'])
+            page.select_option('#year-metric','prevalence')
+            assert page.locator('#year-chart svg').count()==1
+            assert '85.45%' in page.locator('#year-detail').inner_text()
+            page.select_option('#model-metric','brier')
+            assert 'Not applicable' in page.locator('#model-chart').inner_text()
+            assert page.locator('nav a[href="#calibration-title"]').count()==1
+            page.locator('nav a[href="#calibration-title"]').click()
+            assert page.url.endswith('#calibration-title')
+            with page.expect_download() as download:
+                page.locator('nav a[href="/api/v1/export/markdown"]').click()
+            assert download.value.suggested_filename=='safetylens-research-report.md'
             page.select_option('#cal-model','balanced_logistic_sigmoid')
             page.select_option('#target','0.99')
             model=next(x for x in d['calibration']['models'] if x['id']=='balanced_logistic_sigmoid')

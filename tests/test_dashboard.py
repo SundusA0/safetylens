@@ -33,3 +33,13 @@ def test_inconsistent_archive_fails(tmp_path):
         dest=tmp_path/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/rel,dest)
     p=tmp_path/SOURCES['warehouse'];d=json.loads(p.read_text());d['articles']+=1;p.write_text(json.dumps(d))
     with pytest.raises(ValueError,match='disagree'):load_evidence(tmp_path)
+
+def test_downloads_and_icon():
+    with TestClient(app) as c:
+        r=c.get('/api/v1/export/json')
+        assert r.json()==load_evidence() and 'attachment' in r.headers['content-disposition']
+        r=c.get('/api/v1/export/markdown')
+        assert r.status_code==200 and 'attachment' in r.headers['content-disposition']
+        assert '65,648' in r.text and '94.92%' in r.text
+        assert 'No independent external validation' in r.text and 'conditional bootstrap' in r.text
+        assert c.get('/favicon.ico').status_code==200
