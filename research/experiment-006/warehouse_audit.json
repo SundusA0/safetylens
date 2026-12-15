@@ -1,0 +1,38 @@
+{
+  "archived_reference_reconciliation": true,
+  "articles": 65648,
+  "csv_sha256": "6fca6a4723637a5c011f21f5f5e761866afcf80941e2536f11177624225a422c",
+  "duckdb_version": "2.0.1",
+  "independent_year_and_multiplicity_reconciliation": true,
+  "normalized_report_links": 256240,
+  "parquet_round_trip_counts": true,
+  "period_summary": [
+    {
+      "articles": 19377,
+      "latest_links": 74315,
+      "negative": 1357,
+      "period": "test",
+      "positive": 18020,
+      "unknown": 0
+    },
+    {
+      "articles": 31574,
+      "latest_links": 117029,
+      "negative": 1449,
+      "period": "train",
+      "positive": 30125,
+      "unknown": 0
+    },
+    {
+      "articles": 14697,
+      "latest_links": 64896,
+      "negative": 830,
+      "period": "validation",
+      "positive": 13867,
+      "unknown": 0
+    }
+  ],
+  "source_revision": "eedf5696a3f909f91f9fdb60e1b0e3343fce1b0b",
+  "sqlite_row_reconciliation": true,
+  "verified_source_hashes": 7
+}

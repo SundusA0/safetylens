@@ -1,0 +1,26 @@
+name: SafetyLens research dashboard
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'dashboard/**'
+      - tests/test_dashboard.py
+      - .github/workflows/dashboard.yml
+      - 'research/**'
+permissions:
+  contents: read
+jobs:
+  evidence-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r dashboard/requirements.txt playwright
+      - run: python -m pytest -q tests/test_dashboard.py
+      - run: node --check dashboard/static/app.js
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m dashboard.browser_check

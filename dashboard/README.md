@@ -1,0 +1,21 @@
+# Experiment 007 — research evidence dashboard and API
+
+An interactive, local-first dashboard for the verified aggregate outputs of Experiments 001–004 and 006. No raw report records, patient data, live inference, clinical decision or article exclusion endpoints. No new model fitting. External validation remains blocked (Experiment 005).
+
+## Run locally
+From repository root, with Python 3.11:
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r dashboard/requirements.txt
+python -m uvicorn dashboard.api:app --host 127.0.0.1 --port 8000
+```
+Open http://127.0.0.1:8000/ ; API reference at /docs and JSON at /api/v1/evidence. The default bind is local; do not expose this research server as a clinical or public service. No cloud account required. No third-party frontend/CDN assets.
+
+The API explicitly projects only selected aggregate fields from six archived JSON files. It checks cohort consistency and reports source hashes (computed on load, not independently signed manifests). Frontend offers year filtering, comparison table, model/recall-target selector, conditional confidence intervals, reliability diagram with bin-count table, data integrity warnings and provenance. Original frozen test and exploratory development metrics are separated. No adjustable prediction threshold or estimated time savings.
+
+## Verification
+`python -m pytest -q tests/test_dashboard.py`; `node --check dashboard/static/app.js`.
+The dedicated CI workflow additionally runs a Chromium browser smoke test using Playwright against the local server; it checks both selectors, rendered values and absence of browser errors. The browser is only used for software verification, not clinical evidence.
+
+Status: implementation committed, CI execution pending. The research results are already archived and were independently obtained from completed benchmark workflows. The dashboard itself is not yet execution-verified.
