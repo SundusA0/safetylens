@@ -19,4 +19,4 @@ Research first. Protocol recorded before inspecting new audit outputs. Experimen
 ## Execution
 `python research_audit.py` writes only aggregate JSON to results/integrity_audit.json. Dedicated GitHub Actions workflow runs the real-data audit and software tests. No paid cloud account required. No raw data or patient-level output uploaded.
 
-Status: implementation committed; real-data audit results pending. Artificial fixtures test logic, not performance.
+Status: both real-data audit runs completed; see [findings](findings.md) and [aggregate output](integrity_audit.json). Artificial fixtures test logic, not performance.

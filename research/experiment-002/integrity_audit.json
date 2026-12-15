@@ -1,0 +1,337 @@
+{
+  "collisions": {
+    "abstract": {
+      "cross_period_groups": 3,
+      "cross_period_rows": 12,
+      "discordant_known_label_groups": 1,
+      "groups": 12,
+      "rows": 38
+    },
+    "doi": {
+      "cross_period_groups": 0,
+      "cross_period_rows": 0,
+      "discordant_known_label_groups": 0,
+      "groups": 0,
+      "rows": 0
+    },
+    "pmid": {
+      "cross_period_groups": 0,
+      "cross_period_rows": 0,
+      "discordant_known_label_groups": 0,
+      "groups": 0,
+      "rows": 0
+    },
+    "report_id": {
+      "cross_period_groups": 0,
+      "cross_period_rows": 0,
+      "discordant_known_label_groups": 0,
+      "groups": 0,
+      "rows": 0
+    },
+    "title": {
+      "cross_period_groups": 0,
+      "cross_period_rows": 0,
+      "discordant_known_label_groups": 0,
+      "groups": 0,
+      "rows": 0
+    },
+    "title_abstract": {
+      "cross_period_groups": 0,
+      "cross_period_rows": 0,
+      "discordant_known_label_groups": 0,
+      "groups": 0,
+      "rows": 0
+    }
+  },
+  "counts": {
+    "article_mixed_seriousness": 2683,
+    "articles_without_reports": 0,
+    "same_version_conflicts": 0,
+    "source_report_links": 256240,
+    "source_rows": 65648
+  },
+  "eligible_article_labels": {
+    "0": 3636,
+    "1": 62012
+  },
+  "eligible_by_period": {
+    "test": {
+      "0": 1357,
+      "1": 18020
+    },
+    "train": {
+      "0": 1449,
+      "1": 30125
+    },
+    "validation": {
+      "0": 830,
+      "1": 13867
+    }
+  },
+  "eligible_by_report_count": {
+    "1": {
+      "0": 2829,
+      "1": 28030
+    },
+    "2-5": {
+      "0": 657,
+      "1": 24629
+    },
+    "21+": {
+      "0": 17,
+      "1": 1105
+    },
+    "6-20": {
+      "0": 133,
+      "1": 8248
+    }
+  },
+  "eligible_by_year": {
+    "1968": {
+      "1": 1
+    },
+    "1970": {
+      "1": 1
+    },
+    "1971": {
+      "1": 1
+    },
+    "1973": {
+      "1": 1
+    },
+    "1974": {
+      "1": 1
+    },
+    "1975": {
+      "1": 19
+    },
+    "1976": {
+      "1": 18
+    },
+    "1977": {
+      "1": 24
+    },
+    "1978": {
+      "0": 2,
+      "1": 27
+    },
+    "1979": {
+      "1": 25
+    },
+    "1980": {
+      "1": 23
+    },
+    "1981": {
+      "0": 2,
+      "1": 18
+    },
+    "1982": {
+      "1": 28
+    },
+    "1983": {
+      "1": 40
+    },
+    "1984": {
+      "1": 60
+    },
+    "1985": {
+      "1": 59
+    },
+    "1986": {
+      "0": 1,
+      "1": 54
+    },
+    "1987": {
+      "0": 2,
+      "1": 44
+    },
+    "1988": {
+      "0": 1,
+      "1": 64
+    },
+    "1989": {
+      "0": 2,
+      "1": 63
+    },
+    "1990": {
+      "0": 2,
+      "1": 57
+    },
+    "1991": {
+      "0": 1,
+      "1": 72
+    },
+    "1992": {
+      "0": 1,
+      "1": 76
+    },
+    "1993": {
+      "0": 4,
+      "1": 70
+    },
+    "1994": {
+      "0": 3,
+      "1": 77
+    },
+    "1995": {
+      "0": 1,
+      "1": 96
+    },
+    "1996": {
+      "0": 2,
+      "1": 99
+    },
+    "1997": {
+      "0": 3,
+      "1": 105
+    },
+    "1998": {
+      "0": 4,
+      "1": 125
+    },
+    "1999": {
+      "0": 6,
+      "1": 134
+    },
+    "2000": {
+      "0": 9,
+      "1": 143
+    },
+    "2001": {
+      "0": 10,
+      "1": 184
+    },
+    "2002": {
+      "0": 7,
+      "1": 168
+    },
+    "2003": {
+      "0": 13,
+      "1": 202
+    },
+    "2004": {
+      "0": 9,
+      "1": 200
+    },
+    "2005": {
+      "0": 15,
+      "1": 259
+    },
+    "2006": {
+      "0": 16,
+      "1": 313
+    },
+    "2007": {
+      "0": 8,
+      "1": 329
+    },
+    "2008": {
+      "0": 24,
+      "1": 355
+    },
+    "2009": {
+      "0": 45,
+      "1": 483
+    },
+    "2010": {
+      "0": 39,
+      "1": 597
+    },
+    "2011": {
+      "0": 39,
+      "1": 665
+    },
+    "2012": {
+      "0": 68,
+      "1": 840
+    },
+    "2013": {
+      "0": 140,
+      "1": 1806
+    },
+    "2014": {
+      "0": 236,
+      "1": 4111
+    },
+    "2015": {
+      "0": 296,
+      "1": 5516
+    },
+    "2016": {
+      "0": 221,
+      "1": 5913
+    },
+    "2017": {
+      "0": 217,
+      "1": 6559
+    },
+    "2018": {
+      "0": 331,
+      "1": 6894
+    },
+    "2019": {
+      "0": 499,
+      "1": 6973
+    },
+    "2020": {
+      "0": 624,
+      "1": 8287
+    },
+    "2021": {
+      "0": 725,
+      "1": 9686
+    },
+    "2022": {
+      "0": 8,
+      "1": 47
+    }
+  },
+  "global_latest_label_transitions": {
+    "0->0": 3636,
+    "1->1": 62012
+  },
+  "missing_and_invalid": {
+    "article_missing_doi": 7742
+  },
+  "near_duplicates": {
+    "candidate_pairs": 136742,
+    "cross_period_pairs": 9,
+    "discordant_cross_period_pairs": 9,
+    "eligible_abstracts": 65549,
+    "qualifying_pairs": 54,
+    "short_abstracts": 99,
+    "skipped_large_buckets": 0
+  },
+  "reconciliation": {
+    "raw_period_counts_match": true,
+    "source_report_links_match": true,
+    "source_rows_match": true,
+    "strict_raw_eligible_labels_match": true
+  },
+  "report_date_relations": {
+    "receiptdate": {
+      "after_publication_year": 114090,
+      "before_publication_year": 6443,
+      "same_publication_year": 135707,
+      "valid": 256240
+    },
+    "receivedate": {
+      "after_publication_year": 103236,
+      "before_publication_year": 10898,
+      "same_publication_year": 142106,
+      "valid": 256240
+    },
+    "transmissiondate": {
+      "after_publication_year": 163378,
+      "before_publication_year": 2534,
+      "same_publication_year": 90328,
+      "valid": 256240
+    }
+  },
+  "revision": "eedf5696a3f909f91f9fdb60e1b0e3343fce1b0b",
+  "seriousness_codes": {
+    "1": 243227,
+    "2": 13013
+  },
+  "verified_source_hashes": 7
+}
