@@ -31,3 +31,11 @@ def test_cloud_export_rejects_unverified_and_tampered(tmp_path):
     _,rows=checked_export(tmp_path);assert len(rows)==3
     with (tmp_path/'period_summary.csv').open('a') as o:o.write('bad')
     with pytest.raises(ValueError,match='Unverified'):checked_export(tmp_path)
+
+def test_sequential_counts_exhaust_results():
+    import duckdb
+    with duckdb.connect() as db:
+        db.execute('CREATE TABLE counts AS SELECT * FROM range(3)')
+        for _ in range(3):
+            assert db.execute('SELECT COUNT(*) FROM counts').fetchall()==[(3,)]
+            assert db.table('counts').aggregate('count(*)').fetchall()==[(3,)]
