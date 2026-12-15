@@ -15,6 +15,10 @@ def test_warehouse_roundtrip(tmp_path):
     assert r['sqlite_row_reconciliation'] and r['parquet_round_trip_counts']
     assert sum(x['articles'] for x in r['period_summary'])==3
     assert sum(x['unknown'] for x in r['period_summary'])==1
+    import duckdb
+    with duckdb.connect() as db:
+        for name, expected in [('articles',3),('reports',3),('cohort',3)]:
+            assert db.read_parquet(str(tmp_path/(name+'.parquet'))).aggregate('count(*)').fetchall()==[(expected,)]
 
 def test_cloud_export_rejects_unverified_and_tampered(tmp_path):
     with sqlite3.connect(':memory:') as c:

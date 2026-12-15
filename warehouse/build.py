@@ -47,7 +47,7 @@ def build(conn,out,reference=None,independent=None):
             if path.exists():path.unlink()
             db.table(table).write_parquet(str(path))
             restored=db.read_parquet(str(path))
-            require(restored.count('*').fetchone()[0]==db.table(table).count('*').fetchone()[0],'Parquet count mismatch')
+            require(restored.aggregate('count(*)').fetchall()[0][0] == db.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0], 'Parquet count mismatch')
         with (out/'period_summary.csv').open('w',newline='') as f:
             w=csv.DictWriter(f,fieldnames=FIELDS);w.writeheader();w.writerows(rows)
     return {'duckdb_version':duckdb.__version__,'articles':len(actual),'normalized_report_links':len(reports),
