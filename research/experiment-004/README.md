@@ -6,4 +6,4 @@ Report AUROC, AP for each class, Brier, log loss, fixed ten-bin reliability summ
 
 Capture package versions, platform, CPU and threadpool settings. Use a locked requirements file based on observed successful installations. Numerical variability may remain. No raw text, record IDs or model weights in artifacts.
 
-Run: `python calibration_study.py`. Results pending until actual workflow execution.
+Run: `python calibration_study.py`. Completed: see [findings](findings.md) and [aggregate output](calibration.json).

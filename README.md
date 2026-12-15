@@ -39,7 +39,8 @@ The initial full-data benchmark completed twice on GitHub Actions on 2026-12-15.
 ## Follow-up experiments
 - [Experiment 002 — integrity audit](research/experiment-002/findings.md): reconciled source counts and uncovered cross-period abstract duplicates and reporting-date limitations.
 - [Experiment 003 — development comparison](research/experiment-003/findings.md): similar ranking performance for ordinary and balanced logistic; small numerical run-to-run variation remains unresolved.
-- [Experiment 004 — calibration and uncertainty](research/experiment-004/README.md): development-only calibration and paired group bootstrap; execution pending.
+- [Experiment 004 — calibration and uncertainty](research/experiment-004/findings.md): calibrated probability estimates, conditional bootstrap uncertainty and fixed-cutoff analysis completed.
+- [Experiment 005 — external evidence feasibility](research/experiment-005/README.md): candidate review completed; compatible independent labeled data not yet verified.
 
 ## Files
 - `safetylens.py`: download, audit, label, group, split, cross-validate, evaluate

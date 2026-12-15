@@ -1,0 +1,507 @@
+{
+  "bootstrap": {
+    "attempted": 1000,
+    "intervals": {
+      "balanced_logistic_raw/0.95/queue_fraction": [
+        0.9226132099447938,
+        0.9342268302477765
+      ],
+      "balanced_logistic_raw/0.95/recall": [
+        0.9435537946400201,
+        0.9539446186579994
+      ],
+      "balanced_logistic_raw/0.99/queue_fraction": [
+        0.980048138877657,
+        0.985802303777123
+      ],
+      "balanced_logistic_raw/0.99/recall": [
+        0.987954786702675,
+        0.9925506223227103
+      ],
+      "balanced_logistic_raw/brier": [
+        0.08618537935534476,
+        0.09262972881656009
+      ],
+      "balanced_logistic_sigmoid/0.95/queue_fraction": [
+        0.9226132099447938,
+        0.9342268302477765
+      ],
+      "balanced_logistic_sigmoid/0.95/recall": [
+        0.9435537946400201,
+        0.9539446186579994
+      ],
+      "balanced_logistic_sigmoid/0.99/queue_fraction": [
+        0.980048138877657,
+        0.985802303777123
+      ],
+      "balanced_logistic_sigmoid/0.99/recall": [
+        0.987954786702675,
+        0.9925506223227103
+      ],
+      "balanced_logistic_sigmoid/brier": [
+        0.05168835032130717,
+        0.06075226084601502
+      ],
+      "balanced_minus_logistic/raw/auc": [
+        -0.005993916100056806,
+        0.003080359108747876
+      ],
+      "balanced_minus_logistic/raw/brier": [
+        0.027257065687710642,
+        0.035021884396558706
+      ],
+      "balanced_minus_logistic/sigmoid/auc": [
+        -0.005993916100056806,
+        0.003080359108747876
+      ],
+      "balanced_minus_logistic/sigmoid/brier": [
+        -0.00006988553686140506,
+        0.0005463454490184439
+      ],
+      "logistic_raw/0.95/queue_fraction": [
+        0.9283605271948061,
+        0.9397269631166848
+      ],
+      "logistic_raw/0.95/recall": [
+        0.9485924954148939,
+        0.9585637064222985
+      ],
+      "logistic_raw/0.99/queue_fraction": [
+        0.979373158317707,
+        0.9851306095110516
+      ],
+      "logistic_raw/0.99/recall": [
+        0.988212843686533,
+        0.9927124115311442
+      ],
+      "logistic_raw/brier": [
+        0.05369508581986508,
+        0.06301678801769445
+      ],
+      "logistic_sigmoid/0.95/queue_fraction": [
+        0.9283605271948061,
+        0.9397269631166848
+      ],
+      "logistic_sigmoid/0.95/recall": [
+        0.9485924954148939,
+        0.9585637064222985
+      ],
+      "logistic_sigmoid/0.99/queue_fraction": [
+        0.979373158317707,
+        0.9851306095110516
+      ],
+      "logistic_sigmoid/0.99/recall": [
+        0.988212843686533,
+        0.9927124115311442
+      ],
+      "logistic_sigmoid/brier": [
+        0.05131275642790673,
+        0.060412486568344005
+      ]
+    },
+    "skipped_single_class": 0
+  },
+  "cross_stage_rows_excluded": 24,
+  "metrics": {
+    "balanced_logistic_raw": {
+      "ap_non_serious": 0.2878613283883102,
+      "ap_serious": 0.9812515093705058,
+      "brier": 0.08931251587911808,
+      "log_loss": 0.31420417944985946,
+      "operating": {
+        "0.95": {
+          "precision": 0.9534246575342465,
+          "queue_fraction": 0.9287531806615776,
+          "recall": 0.9489092996555684,
+          "threshold": 0.46600586520575604
+        },
+        "0.99": {
+          "precision": 0.9401825861834038,
+          "queue_fraction": 0.9828579081291013,
+          "recall": 0.9902411021814007,
+          "threshold": 0.286699588084812
+        }
+      },
+      "reliability": {
+        "bins": [
+          {
+            "bin": 0,
+            "mean_probability": 0.07128887813642627,
+            "n": 9,
+            "observed_fraction": 0.3333333333333333
+          },
+          {
+            "bin": 1,
+            "mean_probability": 0.16222902126424799,
+            "n": 42,
+            "observed_fraction": 0.47619047619047616
+          },
+          {
+            "bin": 2,
+            "mean_probability": 0.25776311657707496,
+            "n": 97,
+            "observed_fraction": 0.5876288659793815
+          },
+          {
+            "bin": 3,
+            "mean_probability": 0.35639119762122073,
+            "n": 207,
+            "observed_fraction": 0.6859903381642513
+          },
+          {
+            "bin": 4,
+            "mean_probability": 0.4559825009482512,
+            "n": 306,
+            "observed_fraction": 0.7941176470588235
+          },
+          {
+            "bin": 5,
+            "mean_probability": 0.5568842071396326,
+            "n": 486,
+            "observed_fraction": 0.8641975308641975
+          },
+          {
+            "bin": 6,
+            "mean_probability": 0.6555449856332836,
+            "n": 889,
+            "observed_fraction": 0.889763779527559
+          },
+          {
+            "bin": 7,
+            "mean_probability": 0.7534270824327953,
+            "n": 1378,
+            "observed_fraction": 0.9462989840348331
+          },
+          {
+            "bin": 8,
+            "mean_probability": 0.8539481283322805,
+            "n": 2197,
+            "observed_fraction": 0.9790623577605826
+          },
+          {
+            "bin": 9,
+            "mean_probability": 0.9359715762619608,
+            "n": 1856,
+            "observed_fraction": 0.9897629310344828
+          }
+        ],
+        "ece": 0.16302438940933142
+      },
+      "roc_auc": 0.8136666559295399
+    },
+    "balanced_logistic_sigmoid": {
+      "ap_non_serious": 0.2878613283883102,
+      "ap_serious": 0.9812515093705058,
+      "brier": 0.055618939572923354,
+      "calibration_intercept": 2.007501289379067,
+      "calibration_slope": 1.0396080183186536,
+      "log_loss": 0.2046835882612181,
+      "operating": {
+        "0.95": {
+          "precision": 0.9534246575342465,
+          "queue_fraction": 0.9287531806615776,
+          "recall": 0.9489092996555684,
+          "threshold": 0.8659855475682913
+        },
+        "0.99": {
+          "precision": 0.9401825861834038,
+          "queue_fraction": 0.9828579081291013,
+          "recall": 0.9902411021814007,
+          "threshold": 0.7426775746975308
+        }
+      },
+      "reliability": {
+        "bins": [
+          {
+            "bin": 1,
+            "mean_probability": 0.13282640668026838,
+            "n": 1,
+            "observed_fraction": 0
+          },
+          {
+            "bin": 2,
+            "mean_probability": 0.23215213280649236,
+            "n": 2,
+            "observed_fraction": 0.5
+          },
+          {
+            "bin": 3,
+            "mean_probability": 0.38360934357171605,
+            "n": 4,
+            "observed_fraction": 0.25
+          },
+          {
+            "bin": 4,
+            "mean_probability": 0.468408068083745,
+            "n": 10,
+            "observed_fraction": 0.3
+          },
+          {
+            "bin": 5,
+            "mean_probability": 0.5555777950870388,
+            "n": 17,
+            "observed_fraction": 0.47058823529411764
+          },
+          {
+            "bin": 6,
+            "mean_probability": 0.655826059605961,
+            "n": 50,
+            "observed_fraction": 0.58
+          },
+          {
+            "bin": 7,
+            "mean_probability": 0.7600493590253401,
+            "n": 156,
+            "observed_fraction": 0.6410256410256411
+          },
+          {
+            "bin": 8,
+            "mean_probability": 0.860372691456599,
+            "n": 588,
+            "observed_fraction": 0.782312925170068
+          },
+          {
+            "bin": 9,
+            "mean_probability": 0.9692915504857871,
+            "n": 6639,
+            "observed_fraction": 0.9588793492995933
+          }
+        ],
+        "ece": 0.018979056107210818
+      },
+      "roc_auc": 0.8136666559295399
+    },
+    "logistic_raw": {
+      "ap_non_serious": 0.2957905893993529,
+      "ap_serious": 0.9810976887309719,
+      "brier": 0.057842796152716015,
+      "log_loss": 0.2134456977466089,
+      "operating": {
+        "0.95": {
+          "precision": 0.9526949541284404,
+          "queue_fraction": 0.9342440069639748,
+          "recall": 0.953788748564868,
+          "threshold": 0.9032390046288554
+        },
+        "0.99": {
+          "precision": 0.9410962639760022,
+          "queue_fraction": 0.9821882951653944,
+          "recall": 0.9905281285878301,
+          "threshold": 0.8476644703309565
+        }
+      },
+      "reliability": {
+        "bins": [
+          {
+            "bin": 4,
+            "mean_probability": 0.44839783778288,
+            "n": 1,
+            "observed_fraction": 0
+          },
+          {
+            "bin": 5,
+            "mean_probability": 0.5500772096976625,
+            "n": 2,
+            "observed_fraction": 0.5
+          },
+          {
+            "bin": 6,
+            "mean_probability": 0.6679973184037465,
+            "n": 7,
+            "observed_fraction": 0.14285714285714285
+          },
+          {
+            "bin": 7,
+            "mean_probability": 0.7647394166428015,
+            "n": 44,
+            "observed_fraction": 0.4318181818181818
+          },
+          {
+            "bin": 8,
+            "mean_probability": 0.8698684223639103,
+            "n": 404,
+            "observed_fraction": 0.6757425742574258
+          },
+          {
+            "bin": 9,
+            "mean_probability": 0.9611908719692921,
+            "n": 7009,
+            "observed_fraction": 0.9522043087458981
+          }
+        ],
+        "ece": 0.02146601474301269
+      },
+      "roc_auc": 0.8150782046296957
+    },
+    "logistic_sigmoid": {
+      "ap_non_serious": 0.2957905893993529,
+      "ap_serious": 0.9810976887309719,
+      "brier": 0.0553916259552788,
+      "calibration_intercept": -1.7488617963351918,
+      "calibration_slope": 1.6177950675697275,
+      "log_loss": 0.20429825881279168,
+      "operating": {
+        "0.95": {
+          "precision": 0.9526949541284404,
+          "queue_fraction": 0.9342440069639748,
+          "recall": 0.953788748564868,
+          "threshold": 0.8658643870096536
+        },
+        "0.99": {
+          "precision": 0.9410962639760022,
+          "queue_fraction": 0.9821882951653944,
+          "recall": 0.9905281285878301,
+          "threshold": 0.7365125683033608
+        }
+      },
+      "reliability": {
+        "bins": [
+          {
+            "bin": 1,
+            "mean_probability": 0.13914216985382194,
+            "n": 2,
+            "observed_fraction": 0.5
+          },
+          {
+            "bin": 2,
+            "mean_probability": 0.24385349696984904,
+            "n": 2,
+            "observed_fraction": 0
+          },
+          {
+            "bin": 3,
+            "mean_probability": 0.3607245456471754,
+            "n": 5,
+            "observed_fraction": 0.2
+          },
+          {
+            "bin": 4,
+            "mean_probability": 0.44873739242617044,
+            "n": 12,
+            "observed_fraction": 0.3333333333333333
+          },
+          {
+            "bin": 5,
+            "mean_probability": 0.5574211654985757,
+            "n": 25,
+            "observed_fraction": 0.4
+          },
+          {
+            "bin": 6,
+            "mean_probability": 0.6495258812133571,
+            "n": 38,
+            "observed_fraction": 0.631578947368421
+          },
+          {
+            "bin": 7,
+            "mean_probability": 0.7555490857476964,
+            "n": 165,
+            "observed_fraction": 0.6303030303030303
+          },
+          {
+            "bin": 8,
+            "mean_probability": 0.8638670830542412,
+            "n": 553,
+            "observed_fraction": 0.7938517179023508
+          },
+          {
+            "bin": 9,
+            "mean_probability": 0.9693668145323914,
+            "n": 6665,
+            "observed_fraction": 0.9579894973743436
+          }
+        ],
+        "ece": 0.019181642112080864
+      },
+      "roc_auc": 0.8150782046296957
+    },
+    "prevalence": {
+      "ap_non_serious": 0.06682737377795635,
+      "ap_serious": 0.9331726262220437,
+      "brier": 0.06279908840822959,
+      "log_loss": 0.24975740713158898,
+      "operating": {},
+      "reliability": {
+        "bins": [
+          {
+            "bin": 9,
+            "mean_probability": 0.9540918163672655,
+            "n": 7467,
+            "observed_fraction": 0.9331726262220437
+          }
+        ],
+        "ece": 0.02091919014522181
+      },
+      "roc_auc": 0.5
+    }
+  },
+  "near_screen": {
+    "candidate_pairs": 136742,
+    "cross_period_pairs": 0,
+    "discordant_cross_period_pairs": 0,
+    "eligible_abstracts": 65549,
+    "qualifying_pairs": 54,
+    "short_abstracts": 99,
+    "skipped_large_buckets": 0
+  },
+  "runtime": {
+    "packages": {
+      "joblib": "1.6.0",
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.17.1",
+      "threadpoolctl": "3.8.0"
+    },
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "processor": "",
+    "python": "3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]",
+    "threadpools": [
+      {
+        "filepath": "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libgomp",
+        "user_api": "openmp",
+        "version": null
+      },
+      {
+        "architecture": "SkylakeX",
+        "filepath": "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.30"
+      },
+      {
+        "architecture": "SkylakeX",
+        "filepath": "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/numpy.libs/libscipy_openblas64_-32a4b2a6.so",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.31.188.0"
+      }
+    ]
+  },
+  "stage_counts": {
+    "calibration": {
+      "groups": 7222,
+      "n": 7222,
+      "positive": 6892
+    },
+    "evaluation": {
+      "groups": 7465,
+      "n": 7467,
+      "positive": 6968
+    },
+    "train": {
+      "groups": 31560,
+      "n": 31563,
+      "positive": 30114
+    }
+  }
+}
