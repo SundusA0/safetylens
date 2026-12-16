@@ -20,12 +20,12 @@ ARCHIVES={
  'research/experiment-012/results.json':'4b04ad3e4d9f101f85191d3468870df92b62404a',
  'research/experiment-013/results.json':'d64058f24947911553d0159e028fd1b30caa6101',
 }
-BANNED_SUFFIXES=('.pem','.key','.p12','.pfx','.sqlite','.sqlite3','.db','.parquet','.json.gz','.pkl','.pickle','.joblib','.safetensors','.pt','.pth')
+BANNED_SUFFIXES=('.pem','.key','.p12','.pfx','.sqlite','.sqlite3','.db','.parquet','.json.gz','.pkl','.pickle','.joblib','.safetensors','.pt','.pth','.bin')
 def git(*args,root=ROOT):
     return subprocess.check_output(['git',*args],cwd=root)
 def prohibited(path):
     p=Path(path);n=p.name.lower()
-    return (any(x in ('data','results','.venv') for x in p.parts) or
+    return (any(x in ('data','results','.venv','.venv-v2') for x in p.parts) or
             n.endswith(BANNED_SUFFIXES) or (n.startswith('.env') and n!='.env.example') or
             n in ('credentials.json','application_default_credentials.json') or
             (n.startswith('service-account') and n.endswith('.json')))

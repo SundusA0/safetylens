@@ -1,0 +1,28 @@
+name: SafetyLens v2 research software checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [v2-research]
+permissions:
+  contents: read
+jobs:
+  software-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONHASHSEED: '42'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-screening.txt
+      - run: python -m pip check
+      - run: python -m pytest -q tests/test_screening_study.py
+      - run: python tools/check_release.py
+      # No corpus, individual labels, private review packet or weights downloaded in CI.

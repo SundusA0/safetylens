@@ -1,0 +1,269 @@
+{
+  "audit": {
+    "cross_stage_group_rows_removed": 0,
+    "near_screen": {
+      "candidate_pairs": 35,
+      "cross_period_pairs": 0,
+      "discordant_cross_period_pairs": 0,
+      "eligible_abstracts": 999,
+      "qualifying_pairs": 0,
+      "short_abstracts": 87,
+      "skipped_large_buckets": 0
+    },
+    "source_n": 1120,
+    "source_positive": 363,
+    "unscorable_or_unknown_year": 34,
+    "unscorable_or_unknown_year_positive": 4
+  },
+  "encoder": null,
+  "metrics": {
+    "dummy_prior": {
+      "average_precision": 0.334841628959276,
+      "brier": 0.22387831615973464,
+      "error_analysis_at_95": {
+        "abstract_length_min_n_10": {
+          "150_to_299_words": {
+            "false_negative": 0,
+            "false_positive": 186,
+            "n": 288,
+            "positive": 102
+          },
+          "1_to_149_words": {
+            "false_negative": 0,
+            "false_positive": 52,
+            "n": 68,
+            "positive": 16
+          },
+          "300_plus_words": {
+            "false_negative": 0,
+            "false_positive": 33,
+            "n": 51,
+            "positive": 18
+          },
+          "title_only": {
+            "false_negative": 0,
+            "false_positive": 23,
+            "n": 35,
+            "positive": 12
+          }
+        },
+        "human_exclusion_reasons_min_n_10": {
+          "foreign_language": {
+            "false_positive": 13,
+            "n": 13
+          },
+          "wrong_drug": {
+            "false_positive": 52,
+            "n": 52
+          },
+          "wrong_outcome": {
+            "false_positive": 45,
+            "n": 45
+          },
+          "wrong_population": {
+            "false_positive": 44,
+            "n": 44
+          },
+          "wrong_publication_type": {
+            "false_positive": 117,
+            "n": 117
+          },
+          "wrong_study_design": {
+            "false_positive": 21,
+            "n": 21
+          }
+        }
+      },
+      "fit_seconds": 0.0005170989998077857,
+      "operating": {
+        "0.95": {
+          "all_review_minutes_at_assumed_2_min_each": 884,
+          "early_queue_minutes_at_assumed_2_min_each": 884,
+          "false_negative": 0,
+          "false_positive": 294,
+          "n": 442,
+          "precision": 0.334841628959276,
+          "queue_fraction": 1.0,
+          "random_expected_recall_at_same_queue_share": 1.0,
+          "recall": 1.0,
+          "recall_wilson95_descriptive": [
+            0.9747008567322154,
+            0.9999999999999999
+          ],
+          "reviewed": 442,
+          "threshold": 0.3008474576271186,
+          "true_negative": 0,
+          "true_positive": 148
+        },
+        "0.99": {
+          "all_review_minutes_at_assumed_2_min_each": 884,
+          "early_queue_minutes_at_assumed_2_min_each": 884,
+          "false_negative": 0,
+          "false_positive": 294,
+          "n": 442,
+          "precision": 0.334841628959276,
+          "queue_fraction": 1.0,
+          "random_expected_recall_at_same_queue_share": 1.0,
+          "recall": 1.0,
+          "recall_wilson95_descriptive": [
+            0.9747008567322154,
+            0.9999999999999999
+          ],
+          "reviewed": 442,
+          "threshold": 0.3008474576271186,
+          "true_negative": 0,
+          "true_positive": 148
+        }
+      },
+      "roc_auc": 0.5,
+      "test_score_seconds": 3.581400005714386e-05
+    },
+    "tfidf_logistic": {
+      "average_precision": 0.616336212305539,
+      "brier": 0.1945643770921259,
+      "error_analysis_at_95": {
+        "abstract_length_min_n_10": {
+          "150_to_299_words": {
+            "false_negative": 3,
+            "false_positive": 162,
+            "n": 288,
+            "positive": 102
+          },
+          "1_to_149_words": {
+            "false_negative": 1,
+            "false_positive": 36,
+            "n": 68,
+            "positive": 16
+          },
+          "300_plus_words": {
+            "false_negative": 0,
+            "false_positive": 29,
+            "n": 51,
+            "positive": 18
+          },
+          "title_only": {
+            "false_negative": 0,
+            "false_positive": 17,
+            "n": 35,
+            "positive": 12
+          }
+        },
+        "human_exclusion_reasons_min_n_10": {
+          "foreign_language": {
+            "false_positive": 10,
+            "n": 13
+          },
+          "wrong_drug": {
+            "false_positive": 48,
+            "n": 52
+          },
+          "wrong_outcome": {
+            "false_positive": 35,
+            "n": 45
+          },
+          "wrong_population": {
+            "false_positive": 41,
+            "n": 44
+          },
+          "wrong_publication_type": {
+            "false_positive": 88,
+            "n": 117
+          },
+          "wrong_study_design": {
+            "false_positive": 20,
+            "n": 21
+          }
+        }
+      },
+      "fit_seconds": 0.16761371600023267,
+      "operating": {
+        "0.95": {
+          "all_review_minutes_at_assumed_2_min_each": 884,
+          "early_queue_minutes_at_assumed_2_min_each": 776,
+          "false_negative": 4,
+          "false_positive": 244,
+          "n": 442,
+          "precision": 0.3711340206185567,
+          "queue_fraction": 0.8778280542986425,
+          "random_expected_recall_at_same_queue_share": 0.8778280542986425,
+          "recall": 0.972972972972973,
+          "recall_wilson95_descriptive": [
+            0.9325737090493965,
+            0.989440614886483
+          ],
+          "reviewed": 388,
+          "threshold": 0.22804851575734203,
+          "true_negative": 50,
+          "true_positive": 144
+        },
+        "0.99": {
+          "all_review_minutes_at_assumed_2_min_each": 884,
+          "early_queue_minutes_at_assumed_2_min_each": 854,
+          "false_negative": 0,
+          "false_positive": 279,
+          "n": 442,
+          "precision": 0.34660421545667447,
+          "queue_fraction": 0.9660633484162896,
+          "random_expected_recall_at_same_queue_share": 0.9660633484162896,
+          "recall": 1.0,
+          "recall_wilson95_descriptive": [
+            0.9747008567322154,
+            0.9999999999999999
+          ],
+          "reviewed": 427,
+          "threshold": 0.1973829019189368,
+          "true_negative": 15,
+          "true_positive": 148
+        }
+      },
+      "roc_auc": 0.7529187350615922,
+      "test_score_seconds": 0.06885183899976255
+    }
+  },
+  "not_external_biodex_validation": true,
+  "not_prospective_or_clinical": true,
+  "runtime": {
+    "packages": {
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.8.0"
+    },
+    "python": "3.12.16"
+  },
+  "source": {
+    "encoder_revision": "e1354b7a3a09615f6aba48dfad4b7a613eef7062",
+    "gold_sha256": "58ddfec3809b29b7af6fe4d8382806d596e8e08aa3214371e3c6725aa0b597b6",
+    "review_revision": "38b35218e4d0f99621cec5a8a25a0147bb88c654",
+    "review_sha256": "0c4ed716ef48b958fe5f05fe40a3f59dd444cd196a25c5bb10529ccfe71f326f"
+  },
+  "stage_counts": {
+    "test": {
+      "groups": 442,
+      "n": 442,
+      "positive": 148,
+      "years": [
+        2002,
+        2003
+      ]
+    },
+    "train": {
+      "groups": 472,
+      "n": 472,
+      "positive": 142,
+      "years": [
+        1993,
+        2000
+      ]
+    },
+    "validation": {
+      "groups": 172,
+      "n": 172,
+      "positive": 69,
+      "years": [
+        2001,
+        2001
+      ]
+    }
+  },
+  "task": "Cohen 2006 atypical antipsychotic systematic-review abstract inclusion"
+}

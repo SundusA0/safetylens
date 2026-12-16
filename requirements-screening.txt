@@ -1,0 +1,7 @@
+# Isolated v2 environment; do not overlay the v1 pinned environment.
+numpy==2.4.6
+pandas==2.3.3
+scikit-learn==1.8.0
+scipy==1.17.1
+threadpoolctl==3.8.0
+pytest==9.2.0

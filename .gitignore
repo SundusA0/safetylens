@@ -29,3 +29,6 @@ application_default_credentials.json
 .coverage
 htmlcov/
 .DS_Store
+
+.venv-v2/
+*.bin
