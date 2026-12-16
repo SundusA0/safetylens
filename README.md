@@ -1,49 +1,45 @@
 # SafetyLens
 
-**Retrospective pharmacovigilance literature prioritization** · supervised machine learning · reproducible research
+**Retrospective machine learning for pharmacovigilance literature prioritization**
 
-[Research manuscript](research/experiment-008/manuscript.md) · [Research dashboard](dashboard/README.md) · [Evidence and protocols](#research-record) · [Release review](research/release-review.md)
+[![Integrated software checks](https://github.com/SundusA0/safetylens/actions/workflows/release-check.yml/badge.svg?branch=main)](https://github.com/SundusA0/safetylens/actions/workflows/release-check.yml)
 
-SafetyLens investigates whether lightweight supervised text classifiers can surface publications linked to serious historical drug-safety reports earlier in a review queue. It combines a real biomedical corpus, grouped temporal evaluation, an independent integrity audit, cross-engine SQL reconciliation, probability calibration and an interactive evidence application.
+Can a lightweight text classifier surface publications linked to serious historical drug-safety reports earlier in a human review queue?
 
-> **Research only.** All publications require qualified human review. This is not a clinical screening tool, a causal inference system or an autonomous article exclusion system. No independent external validation or measured labor savings. No affiliation with Klick, regulators or the BioDEX authors.
+**Data:** 65,648 BioDEX publications and 256,240 historical safety-report links. **Method:** TF-IDF logistic regression, five-fold grouped cross-validation and a later publication-year test cohort (19,377 publications, 2020–2022).
 
-## Results at a glance
+**Finding:** the original frozen test achieved 0.7565 ROC-AUC and 0.9719 average precision (prevalence-only baseline: 0.9300). High serious-linked prevalence (94.46% of the full cohort) substantially limits queue prioritization gains.
 
-| Original retrospective benchmark | Result |
-|---|---:|
-| Publications processed | 65,648 |
-| Historical safety report links | 256,240 |
-| Original held-out publications (2020–2022) | 19,377 |
-| Serious-linked prevalence, full cohort | 94.46% |
-| Held-out ROC-AUC | 0.7565 |
-| Held-out average precision | 0.9719 |
-| Prevalence-only average precision | 0.9300 |
+| Validation-selected recall target | Test recall | Test queue prioritized | Random-order expected recall at equal queue share |
+|---|---:|---:|---:|
+| 95% | 94.92% | 93.39% | 93.39% |
+| 99% | 98.89% | 98.23% | 98.23% |
 
-![Original frozen test recall and queue share](research/figures/figure-02-frozen-test.svg)
+Neither cutoff met its nominal target on the original test. The queue shares are fractions of articles prioritized, **not measured labor savings**. The random-order comparator is analytical, not a separate tuned threshold.
 
-**Main finding:** the classifier discriminates above baseline, but high prevalence constrains review prioritization. The validation-selected 95% and 99% recall cutoffs achieved 94.92% and 98.89% recall on the original test, respectively. Neither met its target. Queue fractions were 93.39% and 98.23%; these are not measured time savings. The original test is frozen.
+> **Research only.** Historical linked-report seriousness is not drug causality, clinical severity or a validated clinical screening endpoint. All articles require qualified human review. External validation, prospective utility and safe article exclusion have not been demonstrated.
 
-![Development model comparison](research/figures/figure-03-model-comparison.svg)
+[Original frozen results](research/experiment-001/metrics.json) · [Dashboard](dashboard/README.md) · [Research report](research/experiment-008/manuscript.md) · [Reproducibility](#reproducibility) · [Research record](#research-record)
 
-Later comparisons use development data only. The calibrated ordinary logistic model reached 0.8151 AUROC on the exploratory 2019 evaluation, not on a new held-out test. The paired uncertainty analysis does not establish a benefit from class weighting. See the [calibration figures](research/figures/figure-04-calibration.svg) and [cohort composition](research/figures/figure-01-cohort.svg).
+### Run the evidence dashboard
 
-## New FDA temporal-cohort feasibility
+From a fresh clone, create and activate a Python 3.11 virtual environment; then install the tested dashboard dependencies and launch:
 
-| Stage | Count | Interpretation |
-|---|---:|---|
-| Q2 2024 FDA XML report records | 397,119 | Records, not a population of independent patients |
-| Records containing literature references | 32,789 | Includes unresolved citation strings |
-| Single-DOI-only candidate identifiers | 2,557 | Syntactic candidates |
-| Exact PubMed matches | 1,779 | Metadata resolution, not citation adjudication |
-| Date-compatible distinct PMIDs | 1,474 | Observed publication years in 2023–2024 |
-| Distinct candidates with title and abstract | 1,240 | Potential feature records |
-| Candidates passing specified overlap screens | 1,238 | Two short candidate abstracts excluded |
-| Associated within-quarter case IDs | 2,333 | One observed record per case ID |
-| Provisional serious-linked articles | 1,087 | 87.80% |
-| Provisional non-serious-linked articles | 151 | 12.20% |
+```bash
+python -m pip install -r dashboard/requirements-tested.txt && python -m uvicorn dashboard.api:app --host 127.0.0.1 --port 8000
+```
 
-This new cohort is **provisional**, not independently verified or externally evaluated. The [blinded review protocol](research/experiment-014/README.md) and [research handover](docs/research-handover.md) describe the next gates. No model was scored on the new FDA candidates.
+Open <http://127.0.0.1:8000/>. No raw dataset download, model training or cloud account is required. The read-only application serves archived aggregate evidence; it accepts no patient records or individual prediction requests.
+
+**Software verification:** [49 tests passed, Chromium smoke check, figure checks and pinned dependency checks](https://github.com/SundusA0/safetylens/actions/runs/49644709917) on 15 December 2026 (one deprecation warning). The optional BigQuery environment was outside the advisory scan.
+
+---
+
+## Dashboard demonstration
+
+[![SafetyLens actual dashboard preview](docs/dashboard-preview.png)](docs/dashboard-demo.mp4)
+
+[Watch the 62-second dashboard demonstration (MP4)](docs/dashboard-demo.mp4). This screen recording uses the running local API and archived aggregates, showing the cohort, original test, exploratory comparisons/calibration and integrity controls. Captions identify each stage; no individual data or new model evaluation appears.
 
 ## Architecture
 
@@ -60,20 +56,41 @@ flowchart TD
     E -. "Optional aggregate export; not executed" .-> I["BigQuery"]
 ```
 
-**Stack:** Python, pandas, NumPy, scikit-learn, SQLite, DuckDB, Parquet, FastAPI, JavaScript, pytest, Playwright and GitHub Actions. BigQuery integration is implemented but not authenticated or executed.
+**Stack:** Python, pandas, NumPy, scikit-learn, SQLite, DuckDB, Parquet, FastAPI, JavaScript, pytest, Playwright and GitHub Actions. BigQuery export is implemented but not authenticated or executed.
 
-## Explore the application
+![Original test recall and queue share](research/figures/figure-02-frozen-test.svg)
 
-No dataset download or cloud account is required to explore the archived research outputs. From the cloned repository root:
+## Research findings and limitations
+
+The article-level label is positive when any latest linked report is serious; negative requires every latest linked report to be explicitly non-serious. Unknown is not negative. Features use only title and abstract.
+
+- A source-integrity audit identified three exact-abstract groups and nine heuristic near-duplicate pairs crossing periods. Later development experiments use stricter grouping. The original test remains frozen; duplicate screening is incomplete.
+- Report information may lag publication, so the publication-year split is retrospective rather than a prospective availability simulation.
+- In exploratory 2019 development evaluation, calibrated ordinary logistic regression reached 0.8151 AUROC; paired group-bootstrap intervals did not establish a benefit from class weighting. The original test and exploratory results are distinct. Bootstrap intervals condition on fitted models and cutoffs; they are not original-test intervals or estimates of future shift.
+- Two comparison runs produced small numerical differences with unresolved cause.
+
+[Development comparison](research/experiment-003/findings.md) · [Calibration and uncertainty](research/experiment-004/findings.md) · [Research figures](research/figures/README.md)
+
+### What would change the conclusion?
+
+An independently verified, time-appropriate evaluation cohort and a locked prospective review protocol would be necessary to assess whether prioritization improves a real review workflow. The FDA Q2 2024 feasibility pipeline processed 397,119 report records and retained 1,238 provisional publication candidates after specified overlap screens (1,087 serious-linked, 151 non-serious-linked). These labels and citation matches are not independently verified; no model was scored on them. Human citation review, observation-window and version reconciliation, governance review and evaluation criteria must precede any external scoring. See the [handover](docs/research-handover.md) and [blinded review protocol](research/experiment-014/README.md).
+
+## Reproducibility
+
+BioDEX raw is pinned to the dataset revision and seven file SHA-256 hashes in the [original audit](research/experiment-001/audit.json). The [original benchmark protocol](research/experiment-001/README.md) documents the archived run. Independent DuckDB label reconstruction, row reconciliation and Parquet count round trips were verified locally; see [warehouse instructions](warehouse/README.md).
+
+### Software verification (does not download research data or fit a model)
+
+With Python 3.11 and Node.js, from the repository root:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r dashboard/requirements.txt
-python -m uvicorn dashboard.api:app --host 127.0.0.1 --port 8000
+python -m pip install -r requirements-calibration.txt -r warehouse/requirements.txt -r dashboard/requirements-tested.txt
+python -m pip check && python tools/check_release.py && python -m pytest -q && node tools/build_figures.cjs --check
 ```
 
-Open http://127.0.0.1:8000/ for the application and http://127.0.0.1:8000/docs for the API reference. Features include annual cohort charts, model comparisons, calibration and recall selectors, reliability diagrams, conditional confidence intervals, provenance, Markdown reports and JSON export. The API accepts no patient data or individual prediction requests.
+For the browser check, install Chromium with Playwright and run `python -m dashboard.browser_check`. See the [integrated workflow](.github/workflows/release-check.yml) for the complete pinned CI checks.
+
+To reproduce the original dataset audit, use the recorded revision and run `python safetylens.py --audit-only` after installing the model requirements. The full source requires internet access and disk space (approximately 305 MB compressed plus working files). Do not repeatedly score the frozen test for model selection.
 
 ## Research record
 
@@ -81,49 +98,26 @@ Open http://127.0.0.1:8000/ for the application and http://127.0.0.1:8000/docs f
 |---|---|---|
 | 001 · Original benchmark | [Protocol and results](research/experiment-001/README.md) | Verified; frozen |
 | 002 · Data integrity and timing | [Audit findings](research/experiment-002/findings.md) | Verified |
-| 003 · Comparative modelling | [Findings](research/experiment-003/findings.md) | Exploratory; small numerical repeat differences |
+| 003 · Comparative modelling | [Findings](research/experiment-003/findings.md) | Exploratory; small repeat differences |
 | 004 · Calibration and uncertainty | [Findings](research/experiment-004/findings.md) | Exploratory |
-| 005 · External evidence | [Eligibility criteria](research/experiment-005/README.md) | Compatible independent data not verified |
-| 006 · SQL warehouse | [Verification](research/experiment-006/README.md) | Local cross-engine reconciliation passed |
+| 005 · External evidence | [Eligibility criteria](research/experiment-005/README.md) | Independent data not verified |
+| 006 · SQL warehouse | [Verification](research/experiment-006/README.md) | Local reconciliation passed |
 | 007 · Dashboard/API | [Application guide](dashboard/README.md) | API and Chromium tests passed |
 | 008 · Research report | [Manuscript](research/experiment-008/manuscript.md) | Unpublished draft |
-| 009 · Post-BioDEX temporal cohort feasibility | [Pilot protocol](research/experiment-009/README.md) | Verified: 79 unique explicit PMID candidates |
-| 010 · Citation identifier feasibility | [Protocol](research/experiment-010/README.md) | Verified: 2,620 DOI candidates; 65 date-compatible PMID candidates with abstracts |
-| 011 · Exact DOI resolution pilot | [Protocol](research/experiment-011/README.md) | Verified: 129/200 exact matches; 85 date-compatible with title and abstract |
-| 012 · Full DOI and overlap audit | [Protocol](research/experiment-012/README.md) | Verified: 1,238 candidates pass specified overlap checks |
-| 013 · Provisional case-version labels | [Protocol](research/experiment-013/README.md) | Verified: 1,087 positive / 151 negative provisional labels; no external validation |
-| 014 · Blinded citation review | [Protocol](research/experiment-014/README.md) | Human review pending; local-only tool implemented |
-| Release safeguards | [Audit](research/release-review.md) | Owner review pending |
+| 009 · FDA temporal pilot | [Protocol](research/experiment-009/README.md) | 79 unique explicit PMID candidates |
+| 010 · Citation identifier feasibility | [Protocol](research/experiment-010/README.md) | 2,620 DOI candidates |
+| 011 · Exact DOI resolution pilot | [Protocol](research/experiment-011/README.md) | 129/200 exact matches |
+| 012 · Full DOI and overlap audit | [Protocol](research/experiment-012/README.md) | 1,238 candidates pass specified screens |
+| 013 · Provisional case-version labels | [Protocol](research/experiment-013/README.md) | 1,087 positive / 151 negative; no external scoring |
+| 014 · Blinded citation review | [Protocol](research/experiment-014/README.md) | Human review pending; local-only tool |
+| Release safeguards | [Review](research/release-review.md) | Owner rights and release review pending |
 
-## Data and reproducibility
+## Data provenance and responsible use
 
-The source is [BioDEX raw](https://huggingface.co/datasets/BioDEX/raw_dataset), pinned to the revision in [the original audit](research/experiment-001/audit.json). A positive article has at least one serious latest linked report; a negative article requires all latest linked reports to be explicitly non-serious. Unknown labels are not negatives. Features use title and abstract only, never report counts or dates. This endpoint is a historical report-set property rather than adjudicated drug causality or clinical severity.
+Source: [BioDEX raw](https://huggingface.co/datasets/BioDEX/raw_dataset), with mixed upstream MEDLINE, FDA FAERS and PubMed Central provenance. Upstream licensing and terms vary; see [data usage and source terms](DATA_USAGE.md). Do not redistribute raw publications, report records, identifiers or learned weights.
 
-The original benchmark uses grouped five-fold training CV and publication-year separation. The audit uncovered three exact-abstract groups and nine heuristic near-duplicate pairs crossing periods; subsequent exploratory models use stricter grouping. Report dates can lag publication; this design is retrospective, not a prospective simulation.
+Repository visibility does not establish clearance for redistribution, commercial use or clinical deployment. No source-code license grant is made. The [release review](research/release-review.md), [supplemental log review](docs/release-log-review.md) and [security boundaries](SECURITY.md) document remaining owner checks; earlier visibility statements in the historical reviews describe their original review dates.
 
-### Reproduce software checks and figures
+AI assistance was used in research planning, implementation, analysis summaries and manuscript drafting; the project owner must verify and take responsibility for the disseminated work. No affiliation with Klick, regulators or the BioDEX authors is implied. Courtesy of the U.S. National Library of Medicine; no endorsement is implied and the historical resource does not reflect its most current or accurate data.
 
-Python 3.11 and Node.js recommended. From the repository root:
-
-```bash
-python -m pip install -r requirements-calibration.txt -r warehouse/requirements.txt -r dashboard/requirements-tested.txt
-python tools/check_release.py
-python -m pytest -q
-node tools/build_figures.cjs --check
-```
-
-The [integrated release workflow](https://github.com/SundusA0/safetylens/actions/runs/49629271118) passed 27 tests, Chromium validation, dependency consistency and a known-vulnerability scan of the pinned environment on 15 December 2026. The optional BigQuery dependency is outside that scan. The [follow-up workflow](https://github.com/SundusA0/safetylens/actions/runs/49629991594) also passed figure reproducibility, SVG validation and browser checks.
-
-### Reproduce research experiments
-
-The [original protocol](research/experiment-001/README.md) and follow-up protocols record the actual runs. For the original frozen benchmark, install `requirements.txt`, run `python safetylens.py --audit-only` to audit the original source, or deliberately run `python safetylens.py` to fit and evaluate. The benchmark is manual-dispatch only in CI; do not use repeated test scoring for model selection. The full source requires internet access and disk space (approximately 305 MB compressed plus working files). For the local SQL warehouse follow [warehouse instructions](warehouse/README.md). No paid cloud service is needed.
-
-## Responsible release
-
-This repository remains private. No public license grant or clinical deployment is authorized. See [data usage](DATA_USAGE.md), [security](SECURITY.md), [release review](research/release-review.md), [supplemental log review](docs/release-log-review.md) and [manuscript evidence map](research/experiment-008/evidence-map.md). Do not redistribute raw articles, report records, identifiers or learned weights. Independent validation, prospective utility, code licensing and full historical log/privacy review remain open.
-
-AI assistance was used in research planning, implementation, analysis summaries and manuscript drafting; the project owner must verify and take responsibility for disseminated work. Courtesy of the U.S. National Library of Medicine; no endorsement is implied and the historical resource does not reflect its most current or accurate data.
-
-## Source citation
-
-D’Oosterlinck et al. (2023). *BioDEX: Large-Scale Biomedical Adverse Drug Event Extraction for Real-World Pharmacovigilance*. Findings of EMNLP. https://aclanthology.org/2023.findings-emnlp.896/
+D'Oosterlinck et al. (2023). *BioDEX: Large-Scale Biomedical Adverse Drug Event Extraction for Real-World Pharmacovigilance*. Findings of EMNLP. [Paper](https://aclanthology.org/2023.findings-emnlp.896/).
