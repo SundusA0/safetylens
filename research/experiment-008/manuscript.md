@@ -1,7 +1,7 @@
 # SafetyLens: Retrospective evaluation of supervised learning for pharmacovigilance literature prioritization
 
 **Unpublished research report — draft v0.3, 15 December 2026.**  
-Prepared for the SafetyLens project. Authorship, affiliations, contribution statements and any submission declarations require human review and confirmation. No affiliation with Klick, the dataset authors or regulatory agencies is implied.
+Prepared for the SafetyLens project. Authorship, affiliations, contribution statements and any submission declarations require human review and confirmation.
 
 ## Abstract
 

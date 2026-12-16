@@ -51,6 +51,6 @@ The [captioned MP4](docs/dashboard-demo.mp4) shows model evidence, calibration, 
 
 Source: [BioDEX raw](https://huggingface.co/datasets/BioDEX/raw_dataset), with MEDLINE, FDA FAERS and PubMed Central provenance. The repository is public for technical inspection. A source-code reuse license is intentionally deferred while code licensing and the separate upstream data terms are reviewed. Raw publications, individual report records, identifiers and learned weights must not be redistributed. See [data usage and source terms](DATA_USAGE.md).
 
-AI tools assisted with research planning, implementation, analysis summaries and documentation. No affiliation with Klick, regulators or BioDEX authors is implied. Courtesy of the U.S. National Library of Medicine; no endorsement is implied and the historical resource does not reflect its most current or accurate data.
+AI tools assisted with research planning, implementation, analysis summaries and documentation. Courtesy of the U.S. National Library of Medicine; no endorsement is implied and the historical resource does not reflect its most current or accurate data.
 
 D'Oosterlinck et al. (2023). *BioDEX: Large-Scale Biomedical Adverse Drug Event Extraction for Real-World Pharmacovigilance*. Findings of EMNLP. [Paper](https://aclanthology.org/2023.findings-emnlp.896/).
