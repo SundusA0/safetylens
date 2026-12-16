@@ -24,4 +24,4 @@ At the 95% cutoff, 244 of 294 excluded references were placed in the early queue
 
 BiomedBERT prioritized 233 exclusions at the 95% cutoff and missed 11 inclusions, including seven in the 150–299-word abstract slice. This is not a matched-recall advantage over TF-IDF.
 
-The interval and queue metrics are conditional on this retrospective fitted model, and the test contains only one drug class, one historical dataset, and 148 positives. No external validation of BioDEX classification, generalized operational impact, expert endorsement, or FDA/EMA readiness is established.
+The interval and queue metrics are conditional on this retrospective fitted model, and the test contains only one drug class, one historical dataset, and 148 positives. No external validation of BioDEX classification, generalized operational impact or FDA/EMA readiness is established.

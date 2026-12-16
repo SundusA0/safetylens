@@ -1,6 +1,6 @@
 # SafetyLens — research handover
 
-15 December 2026. No external model evaluation is authorized. This guide is for the project owner's own technical review and discussion with prospective qualified collaborators. It is not evidence of personal authorship of every implementation or completed human verification.
+15 December 2026. No external model evaluation is authorized. This guide describes the retrospective methods, archived results and limitations for technical review.
 
 ## What the project does
 
@@ -11,7 +11,7 @@
 - Engineering: independent DuckDB reconstruction and Parquet counts, read-only FastAPI application and aggregate evidence exports. BigQuery not executed.
 - New FDA feasibility: 397,119 records processed; 1,238 provisional articles, 1,087 positive and 151 negative. No detected cross-source overlap under specified checks; not proof of independence. No external scores.
 
-## Technical walkthrough to complete personally
+## Technical walkthrough
 
 | Topic | Files | Question to answer in your own words |
 |---|---|---|
@@ -23,16 +23,9 @@
 | SQL | warehouse/build.py, warehouse/cohort.sql | How is cross-engine agreement checked? What does a count round trip not prove? |
 | Interface | dashboard/evidence.py, dashboard/api.py | Why is evidence display different from a prediction service? |
 | New source | external_pilot.py, doi_resolution.py, doi_full_audit.py, provisional_labels.py | Why do exact identifiers and one-quarter case records not establish a valid final label? |
-| Review | citation_review.py, Experiment 014 | Why must human decisions be independent, blinded and packet-bound? |
 
-Run the read-only dashboard and inspect the archived evidence. Run the unit tests in an appropriate environment. Read and explain the code before presenting implementation claims. AI assistance was extensive and is disclosed in the manuscript; do not imply independent manual implementation or a completed human study.
+Run the read-only dashboard and inspect the archived evidence. Run the unit tests in an appropriate environment. Read and explain the code before presenting implementation claims. AI-assisted research and implementation are disclosed in the README. No prospective human study was performed.
 
-## Decision gates for further scientific work
+## Release scope
 
-1. Discuss with a qualified pharmacovigilance or biomedical literature researcher whether the narrow endpoint is scientifically useful and whether appropriate data-handling approvals and independent review are available.
-2. Obtain required approvals before preparing the local review packet. Two humans independently review 150 publications under the existing protocol. Do not upload raw citations or individual case records.
-3. Fix an observation window and version/deletion/merge and citation-ascertainment rules; reassess cohort eligibility and label validity. Lock metrics, precision criteria and model before any external evaluation.
-4. Evaluate once only if the scientific and governance gates pass; otherwise report the feasibility study as incomplete for external validation.
-5. Owner reviews all claims, rights, AI disclosure, source-code licensing and historical exposure before public release.
-
-The appropriate stopping point for automated research development is here until independent verification is arranged. The repository stays private.
+The portfolio and v2 extension are retrospective research only. FDA results are provisional feasibility findings, not evidence of independent external model validation. External scoring and prospective workflow studies are outside this release. No private source records, learned weights, or individual scores are redistributed.

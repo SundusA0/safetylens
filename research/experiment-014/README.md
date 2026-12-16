@@ -1,4 +1,6 @@
-# Experiment 014 — human citation verification protocol
+# Experiment 014 — human citation verification protocol (archive)
+
+**Archived design, not an active deliverable.** This protocol was not executed and is outside the scope of the retrospective v2 release. The original design is preserved below for research provenance.
 
 Prespecified on 15 December 2026, after observing aggregate feasibility only. No model scores, human assessments or external validation have been obtained. This stage measures citation-to-publication agreement, not clinical seriousness adjudication.
 

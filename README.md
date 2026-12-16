@@ -8,7 +8,7 @@ Can a lightweight text classifier surface publications linked to serious histori
 
 **65,648 BioDEX publications · 256,240 historical safety-report links · 19,377 held-out publications**
 
-> **v2 research branch:** [separate human-labelled literature-screening study](research/experiment-015/README.md) and [external validation and regulatory relevance roadmap](docs/v2-validation-roadmap.md). These extensions do not alter the frozen v1 benchmark.
+> **v2 research branch:** [separate human-labelled literature-screening study](research/experiment-015/README.md) and [research scope and regulatory relevance](docs/v2-validation-roadmap.md). These extensions do not alter the frozen v1 benchmark.
 
 ## Core contribution
 

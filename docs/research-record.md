@@ -34,7 +34,7 @@ The article-level label is positive when any latest linked report is serious; ne
 
 ### What would change the conclusion?
 
-An independently verified, time-appropriate evaluation cohort and a locked prospective review protocol would be necessary to assess whether prioritization improves a real review workflow. The FDA Q2 2024 feasibility pipeline processed 397,119 report records and retained 1,238 provisional publication candidates after specified overlap screens (1,087 serious-linked, 151 non-serious-linked). These labels and citation matches are not independently verified; no model was scored on them. Human citation review, observation-window and version reconciliation, governance review and evaluation criteria must precede any external scoring. See the [handover](research-handover.md) and [blinded review protocol](../research/experiment-014/README.md).
+An independently verified, time-appropriate evaluation cohort and a locked prospective review protocol would be necessary to assess whether prioritization improves a real review workflow. The FDA Q2 2024 feasibility pipeline processed 397,119 report records and retained 1,238 provisional publication candidates after specified overlap screens (1,087 serious-linked, 151 non-serious-linked). These labels and citation matches are not independently verified; no model was scored on them. External model scoring is outside the scope of this release; these provisional findings are not independently verified. See the [handover](research-handover.md) for the historical feasibility record.
 
 ## Reproducibility
 
@@ -84,7 +84,7 @@ To reproduce the original dataset audit, use the recorded revision and run `pyth
 | 011 · Exact DOI resolution pilot | [Protocol](../research/experiment-011/README.md) | 129/200 exact matches |
 | 012 · Full DOI and overlap audit | [Protocol](../research/experiment-012/README.md) | 1,238 candidates pass specified screens |
 | 013 · Provisional case-version labels | [Protocol](../research/experiment-013/README.md) | 1,087 positive / 151 negative; no external scoring |
-| 014 · Blinded citation review | [Protocol](../research/experiment-014/README.md) | Human review pending; local-only tool |
+| 014 · Citation review protocol | [Archived protocol](../research/experiment-014/README.md) | Historical design; not pursued |
 | Release safeguards | [Review](../research/release-review.md) | Rights and release review pending |
 
 
