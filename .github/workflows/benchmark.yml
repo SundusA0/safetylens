@@ -18,9 +18,13 @@ jobs:
         with:
           python-version: '3.11'
           cache: pip
-      - run: pip install -r requirements.txt
+          cache-dependency-path: |
+            requirements-calibration.txt
+            warehouse/requirements.txt
+            dashboard/requirements-tested.txt
+      - run: pip install -r requirements-calibration.txt -r warehouse/requirements.txt -r dashboard/requirements-tested.txt
       - run: python -m pytest -q
-      - run: python safetylens.py
+      - run: python safetylens.py --revision eedf5696a3f909f91f9fdb60e1b0e3343fce1b0b
       - name: Upload aggregate results only
         if: always()
         uses: actions/upload-artifact@v4

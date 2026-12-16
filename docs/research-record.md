@@ -61,7 +61,23 @@ python -m pip check && python tools/check_release.py && python -m pytest -q && n
 
 For the browser check, install Chromium with Playwright and run `python -m dashboard.browser_check`. See the [integrated workflow](../.github/workflows/release-check.yml) for the complete pinned CI checks.
 
-To reproduce the original dataset audit, use the recorded revision and run `python safetylens.py --audit-only` after installing the model requirements. The full source requires internet access and disk space (approximately 305 MB compressed plus working files). Do not repeatedly score the frozen test for model selection.
+**Clean-clone verification (15 Dec 2026):** a fresh GitHub clone with a newly created Python 3.12 environment and the three pinned requirements files passed 57 tests (one dependency deprecation warning), `pip check`, all 14 archive-integrity checks, four figure checks and the Chromium dashboard smoke check. The separate screening baseline reproduced its archived cohort, source hashes, discrimination and operating/error-slice metrics exactly. The BioDEX audit reproduced its entire archived JSON exactly. The transformer comparison remains the archived completed run. A repeat of the unchanged original benchmark fitting protocol on the exactly reproduced cohort completed in approximately 140 seconds (Python 3.12, scikit-learn 1.8.0, one BLAS/OpenMP thread per worker; two grid-search workers). The archived test AUROC/AP were 0.756531/0.971900; the fresh run produced 0.756650/0.971883. At the 95% nominal cutoff, recall was 94.906% versus 94.917% archived, with identical 93.394% queue share; at the 99% cutoff, recall remained 98.890% and queue share was 98.240% versus 98.230% archived. These small numeric differences do not change the finding that neither target was reached; their cause is unresolved and exact model-metric repeatability across environments is not claimed. The original results remain frozen.
+
+After installing the pinned requirements above, reproduce the original dataset audit with one command:
+
+```bash
+python safetylens.py --audit-only --revision eedf5696a3f909f91f9fdb60e1b0e3343fce1b0b
+```
+
+Compare `results/audit.json` with the archived [audit](../research/experiment-001/audit.json), including all source hashes and split counts. The full source requires internet access and disk space (approximately 305 MB compressed plus working files).
+
+The historical benchmark can be deliberately rerun with fixed random seed 42, pinned dependencies and the original source revision using the command below. This repeats the fixed protocol for verification, not model selection; never replace the archived metrics or tune on the held-out data.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python safetylens.py --revision eedf5696a3f909f91f9fdb60e1b0e3343fce1b0b
+```
+
+The [manual benchmark workflow](../.github/workflows/benchmark.yml) uses the same pinned environment; no corpus or model download runs in the ordinary software checks.
 
 ## Research record
 

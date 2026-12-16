@@ -20,7 +20,9 @@ Validation-selected 95% recall threshold prioritizes 93.394% of test articles an
 - Inspect changes in label prevalence and textual distribution by year and report type. Distinguish selection bias, label drift and covariate shift.
 - Initial test results have now been viewed. Preserve them unchanged. Further method selection belongs on training/validation data only. A newly selected model requires a separate untouched evaluation corpus for confirmatory claims.
 
-## Proposed follow-up (not yet executed)
+## Historical follow-up design (recorded at Experiment 001)
+
+These were the original planning notes. Subsequent data-integrity, development-model, calibration, dashboard and screening studies are indexed in the [research record](../../docs/research-record.md). Independent external validation is outside the completed portfolio scope.
 
 1. Audit cohort and label definitions, including manual inspection of public source records where permitted; document disagreements and missing metadata.
 2. Compare the frozen initial model with predefined keyword and class-weighted or linear alternatives using training-side grouped/temporal validation only. Measure calibration, ranking quality, early recall and class-specific errors with uncertainty intervals. Do not tune to the original test.

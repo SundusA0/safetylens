@@ -16,4 +16,4 @@ The prototype uses title and abstract features, not full-text features, and hist
 
 The local warehouse's article/report identifiers are not anonymized merely because patient narratives are omitted. The dashboard presents aggregate retrospective findings, not individual scores. Sparse counts, aggregate disclosure risks, applicable licensing and ethics requirements require owner review before any public release.
 
-Code licensing is a separate decision: no license grant is made by this document. A suitable source-code license can be selected only after the owner confirms rights and intended use. Third-party packages retain their own licenses. This is a research provenance record, not legal advice.
+Code is provided for review and reproducibility. A reuse license is intentionally deferred pending review of code rights and the separate upstream data terms; technical inspection remains possible. This does not grant a source-code reuse or redistribution license. Third-party packages retain their own licenses. This is a research provenance record, not legal advice.
