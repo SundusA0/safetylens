@@ -1,6 +1,6 @@
 # v2 evidence gates and human validation plan
 
-This branch preserves the main v1 research portfolio and its original frozen tests. The new review-screening study is an independent **source and task**, not proof that the original seriousness classifier generalizes. No expert has evaluated SafetyLens or approved deployment.
+This branch preserves the main v1 research portfolio and its original frozen tests. The new review-screening study is a separately annotated **source and task** (BioDEX publication overlap not assessed), not proof that the original seriousness classifier generalizes. No expert has evaluated SafetyLens or approved deployment.
 
 ## External FDA evaluation — blocked pending human review
 The original FDA Q2 2024 pipeline retained 1,238 provisional publications. Use the existing [blinded citation protocol](../research/experiment-014/README.md) first; require owner approval for local data handling, two independent human reviewers, and the prespecified linkage gate. A successful sample verifies linkage quality, not every outcome label. Before scoring:

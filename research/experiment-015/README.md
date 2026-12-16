@@ -2,7 +2,7 @@
 
 **Question:** Can a lower-prevalence, previously human-screened drug-class review provide a more representative queue experiment than a report-linked-only corpus? Does a fixed biomedical transformer representation improve a lightweight linear classifier?
 
-This is a **different endpoint and a single historical review**, not external validation of SafetyLens's frozen serious-report classifier. It uses the Cohen et al. 2006 AtypicalAntipsychotics systematic review, selected before model scoring for its documented human abstract decisions and reasonable number of inclusions. The positive class is inclusion at abstract triage, not serious adverse event, drug causality, ICSR status, or regulatory reportability. A negative is an excluded citation in this particular review, not a medically irrelevant or safe article in general.
+This is a **different endpoint and a single historical review**, not external validation of SafetyLens's frozen serious-report classifier. It uses the Cohen et al. 2006 AtypicalAntipsychotics systematic review, selected before model scoring for its documented human abstract decisions and reasonable number of inclusions. The positive class is inclusion at abstract triage, not serious adverse event, drug causality, ICSR status, or regulatory reportability. A negative is an excluded citation in this particular review, not a medically irrelevant or safe article in general. The sources and human annotations are separate from BioDEX, but publication-level overlap with BioDEX was not checked; no BioDEX-trained model is evaluated on this cohort.
 
 Protocol fixed before model scoring: use all available title/abstract features, train through 2000, validate on 2001, evaluate on 2002–2003. Exclude missing-date/no-text rows and all cross-period duplicate components; duplicate screening is heuristic, not exhaustive. Use the original gold standard file to independently reconcile both abstract and final-review labels with the bibliographic CSV. Compare prior-only, TF-IDF logistic (C=1), and, if obtainable, frozen BiomedBERT (previously PubMedBERT) mean-pooled embeddings with logistic regression (C=1). No hyperparameter search or fine-tuning, and no use of BioDEX test predictions. BiomedBERT uses maximum 256 tokens; report truncation. Its pretrained texts may include these older abstracts; this is not a clean pretraining-held-out evaluation.
 
@@ -16,6 +16,8 @@ Sources:
 - NLM source terms: https://www.nlm.nih.gov/databases/download/terms_and_conditions.html
 
 No source redistribution. Retrieved public MEDLINE metadata may differ from the original study. Upstream rights and publication requirements still apply; the only published outputs are aggregate metrics and original code.
+
+**Completed:** [observed findings](findings.md) · [baseline aggregates](baseline.json) · [PubMedBERT comparison aggregates](transformer.json).
 
 ## Reproduce (separate Python environment)
 

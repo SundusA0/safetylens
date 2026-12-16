@@ -19,6 +19,7 @@ ARCHIVES={
  'research/experiment-011/results.json':'5185d8a7146a8576da44cd29604e35e18274bee4',
  'research/experiment-012/results.json':'4b04ad3e4d9f101f85191d3468870df92b62404a',
  'research/experiment-013/results.json':'d64058f24947911553d0159e028fd1b30caa6101',
+ 'research/experiment-015/baseline.json':'f0e8025ae87fb0e3a466d41812820f0a649c0c27',
 }
 BANNED_SUFFIXES=('.pem','.key','.p12','.pfx','.sqlite','.sqlite3','.db','.parquet','.json.gz','.pkl','.pickle','.joblib','.safetensors','.pt','.pth','.bin')
 def git(*args,root=ROOT):
