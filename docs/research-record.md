@@ -1,6 +1,6 @@
 # Research record and reproducibility
 
-This historical index preserves supporting research, implementation and feasibility notes. The portfolio overview is in the [main README](../README.md); the core results are the frozen Experiment 001 and exploratory Experiment 004.
+This historical index preserves supporting research, implementation and feasibility notes. The portfolio overview is in the [main README](../README.md); the core results are the frozen Experiment 001 and exploratory Experiment 004, with a separate completed literature-screening study in Experiment 015.
 
 ## Architecture
 
@@ -34,7 +34,7 @@ The article-level label is positive when any latest linked report is serious; ne
 
 ### What would change the conclusion?
 
-An independently verified, time-appropriate evaluation cohort and a locked prospective review protocol would be necessary to assess whether prioritization improves a real review workflow. The FDA Q2 2024 feasibility pipeline processed 397,119 report records and retained 1,238 provisional publication candidates after specified overlap screens (1,087 serious-linked, 151 non-serious-linked). These labels and citation matches are not independently verified; no model was scored on them. External model scoring is outside the scope of this release; these provisional findings are not independently verified. See the [handover](research-handover.md) for the historical feasibility record.
+An independently verified, time-appropriate evaluation cohort and a locked prospective review protocol would be necessary to assess whether prioritization improves a real review workflow. The FDA Q2 2024 feasibility pipeline processed 397,119 report records and retained 1,238 provisional publication candidates after specified overlap screens (1,087 serious-linked, 151 non-serious-linked). These labels and citation matches are not independently verified; no model was scored on them. External model scoring is outside the scope of this release. See the [handover](research-handover.md) for the historical feasibility record.
 
 ## Reproducibility
 
@@ -67,6 +67,8 @@ To reproduce the original dataset audit, use the recorded revision and run `pyth
 
 **Core evidence:** [Frozen benchmark (001)](../research/experiment-001/README.md) and [exploratory calibration and uncertainty (004)](../research/experiment-004/findings.md).
 
+**Separate screening evidence:** [Experiment 015](../research/experiment-015/findings.md) compares TF-IDF and BiomedBERT on separately annotated drug-class review screening labels; see [the study protocol](../research/experiment-015/README.md).
+
 **Supporting evidence:** [Data integrity audit (002)](../research/experiment-002/findings.md), [development model comparison (003)](../research/experiment-003/findings.md), [SQL reconciliation (006)](../research/experiment-006/README.md) and [dashboard/API (007)](../dashboard/README.md).
 
 | Stage | Evidence | Status |
@@ -85,6 +87,7 @@ To reproduce the original dataset audit, use the recorded revision and run `pyth
 | 012 · Full DOI and overlap audit | [Protocol](../research/experiment-012/README.md) | 1,238 candidates pass specified screens |
 | 013 · Provisional case-version labels | [Protocol](../research/experiment-013/README.md) | 1,087 positive / 151 negative; no external scoring |
 | 014 · Citation review protocol | [Archived protocol](../research/experiment-014/README.md) | Historical design; not pursued |
+| 015 · Separate literature-screening benchmark | [Findings and comparison](../research/experiment-015/findings.md) | Completed; distinct endpoint |
 | Release safeguards | [Review](../research/release-review.md) | Rights and release review pending |
 
 

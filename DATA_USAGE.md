@@ -8,6 +8,8 @@ SafetyLens uses the BioDEX raw resource at the revision recorded in research/exp
 - NLM copyright: https://www.nlm.nih.gov/databases/download.html
 - FDA source terms: https://open.fda.gov/license/
 
+The separate screening study uses published Cohen et al. drug-class abstract-screening decisions and the ASReview bibliographic reconstruction, with a pinned BiomedBERT checkpoint. Source links, hashes, citation and reuse boundaries are documented in [Experiment 015](research/experiment-015/README.md). No source texts, identifiers, checkpoint or embeddings are redistributed.
+
 Courtesy of the U.S. National Library of Medicine. This research does not imply NLM endorsement and does not reflect the most current or accurate data available from NLM.
 
 The prototype uses title and abstract features, not full-text features, and historical report seriousness labels. Source files and generated SQLite/Parquet files remain local to the authorized research environment or ephemeral CI runner; only specified aggregate outputs are archived. No raw articles, individual reports, report identifiers, patient-level records or learned model weights are intended for public redistribution. Public availability of upstream data does not imply unrestricted redistribution, commercial rights or absence of privacy risk.

@@ -1,4 +1,4 @@
-# Isolated v2 environment; do not overlay the v1 pinned environment.
+# Isolated screening-study environment; do not overlay the original benchmark environment.
 numpy==2.4.6
 pandas==2.3.3
 scikit-learn==1.8.0

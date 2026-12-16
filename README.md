@@ -8,8 +8,6 @@ Can a lightweight text classifier surface publications linked to serious histori
 
 **65,648 BioDEX publications · 256,240 historical safety-report links · 19,377 held-out publications**
 
-> **v2 research branch:** [separate human-labelled literature-screening study](research/experiment-015/README.md) and [research scope and regulatory relevance](docs/v2-validation-roadmap.md). These extensions do not alter the frozen v1 benchmark.
-
 ## Core contribution
 
 1. **[Frozen benchmark (Experiment 001)](research/experiment-001/README.md):** TF-IDF logistic regression, five-fold grouped cross-validation and a later publication-year test cohort (2020–2022).
@@ -19,7 +17,7 @@ SQL label reconstruction, duplicate auditing and DuckDB reconciliation support r
 
 ## Findings
 
-**Original held-out test:** ROC-AUC **0.7565**; average precision **0.9719** versus a prevalence-only baseline of **0.9300**.
+**BioDEX seriousness benchmark — original held-out test:** ROC-AUC **0.7565**; average precision **0.9719** versus a prevalence-only baseline of **0.9300**.
 
 | Validation-selected recall target | Observed test recall | Queue prioritized | Random-order expected recall at equal queue share |
 |---|---:|---:|---:|
@@ -30,28 +28,38 @@ High serious-linked prevalence (94.46% of the full cohort) limits prioritization
 
 **[Frozen test metrics](research/experiment-001/metrics.json)** · [Calibration analysis](research/experiment-004/findings.md)
 
+**Separate literature-screening study (1,120 citations; 442 held-out).** Using the published Cohen et al. abstract-inclusion labels, compare TF-IDF with frozen BiomedBERT (formerly PubMedBERT) embeddings plus logistic regression.
+
+| Model | AUROC | Recall at 95% nominal cutoff | Queue prioritized |
+|---|---:|---:|---:|
+| TF-IDF logistic | 0.7529 | 97.30% | 87.78% |
+| BiomedBERT + logistic | 0.7596 | 92.57% | 83.71% |
+
+The transformer marginally improved AUROC but missed both recall targets. This is a distinct retrospective screening endpoint, **not external validation of BioDEX seriousness**. [Comparison, error analysis and workload scenarios](research/experiment-015/findings.md).
+
 > **Research only.** Historical linked-report seriousness is not clinical severity, drug causality or a validated screening endpoint. Duplicate screening is incomplete and report information may lag publication. All articles require qualified human review; independent external validation, prospective utility and safe exclusion have not been demonstrated.
 
 ## Dashboard
 
 [![SafetyLens dashboard preview](docs/dashboard-preview.png)](docs/dashboard-demo.mp4)
 
-The [captioned MP4](docs/dashboard-demo.mp4) shows model evidence, calibration, cohort characteristics and integrity controls using archived aggregate outputs. No individual data or new model evaluation is shown.
+The [captioned MP4](docs/dashboard-demo.mp4) shows the original BioDEX evidence, calibration, cohort characteristics and integrity controls. The separate screening study is documented in its results rather than the recording.
 
-**Stack:** Python, pandas, scikit-learn, SQLite, DuckDB, Parquet, FastAPI, JavaScript, pytest and Playwright.
+**Stack:** Python, pandas, scikit-learn, PyTorch, Transformers, SQLite, DuckDB, Parquet, FastAPI, JavaScript, pytest and Playwright.
 
-**Verification:** [49 passing tests, Chromium smoke check, figure checks and pinned dependency checks](https://github.com/SundusA0/safetylens/actions/runs/49692991685) (one dependency deprecation warning; optional BigQuery integration excluded from the advisory scan).
+**Verification:** [automated software and archive-integrity checks](https://github.com/SundusA0/safetylens/actions/workflows/release-check.yml), including the screening study tests and Chromium smoke check.
 
 ## Reproducibility and supporting research
 
 - [Original benchmark and data audit](research/experiment-001/README.md): pinned source revision and seven source-file hashes.
 - [Local dashboard instructions](dashboard/README.md): run the read-only application without downloading the research corpus or training a model.
 - [SQL reconciliation](warehouse/README.md): independent label and count verification.
-- [Full research record and reproduction instructions](docs/research-record.md): supporting analyses, feasibility extensions and limitations.
+- [Literature-screening comparison instructions](research/experiment-015/README.md): pinned source and transformer checkpoint.
+- [Research record](docs/research-record.md) and [scope and European regulatory relevance](docs/research-scope.md).
 
 ## Data and licensing
 
-Source: [BioDEX raw](https://huggingface.co/datasets/BioDEX/raw_dataset), with MEDLINE, FDA FAERS and PubMed Central provenance. The repository is public for technical inspection. A source-code reuse license is intentionally deferred while code licensing and the separate upstream data terms are reviewed. Raw publications, individual report records, identifiers and learned weights must not be redistributed. See [data usage and source terms](DATA_USAGE.md).
+Sources: [BioDEX raw](https://huggingface.co/datasets/BioDEX/raw_dataset), with MEDLINE, FDA FAERS and PubMed Central provenance; [Cohen et al. review screening labels](https://dmice.ohsu.edu/cohenaa/systematic-drug-class-review-data.html). The repository is public for technical inspection. A source-code reuse license is intentionally deferred while code licensing and the separate upstream data terms are reviewed. Raw publications, individual report records, identifiers and learned weights must not be redistributed. See [data usage and source terms](DATA_USAGE.md).
 
 AI tools assisted with research planning, implementation, analysis summaries and documentation. Courtesy of the U.S. National Library of Medicine; no endorsement is implied and the historical resource does not reflect its most current or accurate data.
 

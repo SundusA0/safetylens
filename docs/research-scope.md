@@ -1,10 +1,10 @@
-# v2 research scope and limitations
+# Research scope and limitations
 
-This branch preserves the main v1 research portfolio and its original frozen tests. Experiment 015 evaluates a separately annotated literature-screening task; BioDEX publication overlap was not assessed and the original seriousness classifier was not evaluated on this cohort.
+The repository preserves the original frozen tests and the separate screening experiment. Experiment 015 evaluates a separately annotated literature-screening task; BioDEX publication overlap was not assessed and the original seriousness classifier was not evaluated on this cohort.
 
 ## Scope
 
-SafetyLens v2 is complete as a retrospective research extension: published screening labels, matched TF-IDF and BiomedBERT comparisons, fixed validation thresholds, error analysis, and aggregate prioritization and compute measurements. External FDA evaluation, clinical deployment and prospective workflow assessment are outside the scope of this release.
+SafetyLens is scoped as completed retrospective research: published screening labels, matched TF-IDF and BiomedBERT comparisons, fixed validation thresholds, error analysis, and aggregate prioritization and compute measurements. External FDA evaluation, clinical deployment and prospective workflow assessment are outside the scope of this release.
 
 The FDA Q2 2024 pipeline retained 1,238 provisional publications. These are feasibility findings, not an independently verified evaluation cohort. No external model scores are claimed. Publication-to-report links and label ascertainment have not been independently validated.
 

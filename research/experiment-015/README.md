@@ -1,4 +1,4 @@
-# Experiment 015 — independent literature-screening task (v2 research branch)
+# Experiment 015 — separate literature-screening benchmark
 
 **Question:** Can a lower-prevalence, previously human-screened drug-class review provide a more representative queue experiment than a report-linked-only corpus? Does a fixed biomedical transformer representation improve a lightweight linear classifier?
 

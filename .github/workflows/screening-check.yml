@@ -1,8 +1,8 @@
-name: SafetyLens v2 research software checks
+name: SafetyLens literature-screening software checks
 on:
   workflow_dispatch:
   push:
-    branches: [v2-research]
+    branches: [main]
 permissions:
   contents: read
 jobs:

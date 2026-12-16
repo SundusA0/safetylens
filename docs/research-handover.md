@@ -28,4 +28,4 @@ Run the read-only dashboard and inspect the archived evidence. Run the unit test
 
 ## Release scope
 
-The portfolio and v2 extension are retrospective research only. FDA results are provisional feasibility findings, not evidence of independent external model validation. External scoring and prospective workflow studies are outside this release. No private source records, learned weights, or individual scores are redistributed.
+The benchmark and secondary screening study are retrospective research only. FDA results are provisional feasibility findings, not evidence of independent external model validation. External scoring and prospective workflow studies are outside this release. No private source records, learned weights, or individual scores are redistributed.
