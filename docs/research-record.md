@@ -1,0 +1,90 @@
+# Research record and reproducibility
+
+This historical index preserves supporting research, implementation and feasibility notes. The portfolio overview is in the [main README](../README.md); the core results are the frozen Experiment 001 and exploratory Experiment 004.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A["BioDEX raw source • 7 verified hashes"] --> B["Python ingestion • SQLite"]
+    B --> C["Article labels • duplicate groups"]
+    C --> D["TF-IDF • grouped CV • temporal evaluation"]
+    C --> E["DuckDB • Parquet • SQL reconciliation"]
+    D --> F["Archived aggregate JSON"]
+    E --> F
+    F --> G["FastAPI • evidence API"]
+    G --> H["Interactive dashboard • report exports"]
+    E -. "Optional aggregate export; not executed" .-> I["BigQuery"]
+```
+
+**Stack:** Python, pandas, NumPy, scikit-learn, SQLite, DuckDB, Parquet, FastAPI, JavaScript, pytest, Playwright and GitHub Actions. BigQuery export is implemented but not authenticated or executed.
+
+![Original test recall and queue share](../research/figures/figure-02-frozen-test.svg)
+
+## Research findings and limitations
+
+The article-level label is positive when any latest linked report is serious; negative requires every latest linked report to be explicitly non-serious. Unknown is not negative. Features use only title and abstract.
+
+- A source-integrity audit identified three exact-abstract groups and nine heuristic near-duplicate pairs crossing periods. Later development experiments use stricter grouping. The original test remains frozen; duplicate screening is incomplete.
+- Report information may lag publication, so the publication-year split is retrospective rather than a prospective availability simulation.
+- In exploratory 2019 development evaluation, calibrated ordinary logistic regression reached 0.8151 AUROC; paired group-bootstrap intervals did not establish a benefit from class weighting. The original test and exploratory results are distinct. Bootstrap intervals condition on fitted models and cutoffs; they are not original-test intervals or estimates of future shift.
+- Two comparison runs produced small numerical differences with unresolved cause.
+
+[Development comparison](../research/experiment-003/findings.md) · [Calibration and uncertainty](../research/experiment-004/findings.md) · [Research figures](../research/figures/README.md)
+
+### What would change the conclusion?
+
+An independently verified, time-appropriate evaluation cohort and a locked prospective review protocol would be necessary to assess whether prioritization improves a real review workflow. The FDA Q2 2024 feasibility pipeline processed 397,119 report records and retained 1,238 provisional publication candidates after specified overlap screens (1,087 serious-linked, 151 non-serious-linked). These labels and citation matches are not independently verified; no model was scored on them. Human citation review, observation-window and version reconciliation, governance review and evaluation criteria must precede any external scoring. See the [handover](research-handover.md) and [blinded review protocol](../research/experiment-014/README.md).
+
+## Reproducibility
+
+BioDEX raw is pinned to the dataset revision and seven file SHA-256 hashes in the [original audit](../research/experiment-001/audit.json). The [original benchmark protocol](../research/experiment-001/README.md) documents the archived run. Independent DuckDB label reconstruction, row reconciliation and Parquet count round trips were verified locally; see [warehouse instructions](../warehouse/README.md).
+
+### Run the evidence dashboard locally
+
+From a fresh clone, create and activate a Python 3.11 virtual environment, then install the tested dashboard dependencies and launch:
+
+```bash
+python -m pip install -r dashboard/requirements-tested.txt && python -m uvicorn dashboard.api:app --host 127.0.0.1 --port 8000
+```
+
+Open <http://127.0.0.1:8000/>. No raw dataset download, model training or cloud account is required. The read-only application serves archived aggregate evidence; it accepts no patient records or individual prediction requests.
+
+### Software verification (does not download research data or fit a model)
+
+With Python 3.11 and Node.js, from the repository root:
+
+```bash
+python -m pip install -r requirements-calibration.txt -r warehouse/requirements.txt -r dashboard/requirements-tested.txt
+python -m pip check && python tools/check_release.py && python -m pytest -q && node tools/build_figures.cjs --check
+```
+
+For the browser check, install Chromium with Playwright and run `python -m dashboard.browser_check`. See the [integrated workflow](../.github/workflows/release-check.yml) for the complete pinned CI checks.
+
+To reproduce the original dataset audit, use the recorded revision and run `python safetylens.py --audit-only` after installing the model requirements. The full source requires internet access and disk space (approximately 305 MB compressed plus working files). Do not repeatedly score the frozen test for model selection.
+
+## Research record
+
+**Core evidence:** [Frozen benchmark (001)](../research/experiment-001/README.md) and [exploratory calibration and uncertainty (004)](../research/experiment-004/findings.md).
+
+**Supporting evidence:** [Data integrity audit (002)](../research/experiment-002/findings.md), [development model comparison (003)](../research/experiment-003/findings.md), [SQL reconciliation (006)](../research/experiment-006/README.md) and [dashboard/API (007)](../dashboard/README.md).
+
+| Stage | Evidence | Status |
+|---|---|---|
+| 001 · Original benchmark | [Protocol and results](../research/experiment-001/README.md) | Verified; frozen |
+| 002 · Data integrity and timing | [Audit findings](../research/experiment-002/findings.md) | Verified |
+| 003 · Comparative modelling | [Findings](../research/experiment-003/findings.md) | Exploratory; small repeat differences |
+| 004 · Calibration and uncertainty | [Findings](../research/experiment-004/findings.md) | Exploratory |
+| 005 · External evidence | [Eligibility criteria](../research/experiment-005/README.md) | Independent data not verified |
+| 006 · SQL warehouse | [Verification](../research/experiment-006/README.md) | Local reconciliation passed |
+| 007 · Dashboard/API | [Application guide](../dashboard/README.md) | API and Chromium tests passed |
+| 008 · Research report | [Manuscript](../research/experiment-008/manuscript.md) | Unpublished draft |
+| 009 · FDA temporal pilot | [Protocol](../research/experiment-009/README.md) | 79 unique explicit PMID candidates |
+| 010 · Citation identifier feasibility | [Protocol](../research/experiment-010/README.md) | 2,620 DOI candidates |
+| 011 · Exact DOI resolution pilot | [Protocol](../research/experiment-011/README.md) | 129/200 exact matches |
+| 012 · Full DOI and overlap audit | [Protocol](../research/experiment-012/README.md) | 1,238 candidates pass specified screens |
+| 013 · Provisional case-version labels | [Protocol](../research/experiment-013/README.md) | 1,087 positive / 151 negative; no external scoring |
+| 014 · Blinded citation review | [Protocol](../research/experiment-014/README.md) | Human review pending; local-only tool |
+| Release safeguards | [Review](../research/release-review.md) | Rights and release review pending |
+
+
