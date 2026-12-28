@@ -1,0 +1,45 @@
+rule_files: [rules.yml]
+evaluation_interval: 2s
+tests:
+  - interval: 2s
+    input_series:
+      - series: 'up{job="safetylens",instance="dashboard:8000"}'
+        values: '1 0x1 1 0x6 1x8'
+      - series: 'safetylens_evidence_ready{job="safetylens",instance="dashboard:8000"}'
+        values: '1 0x1 1 stale _x5 0x6 1x1'
+    alert_rule_test:
+      - eval_time: 6s
+        alertname: SafetyLensUnreachable
+        exp_alerts: []
+      - eval_time: 18s
+        alertname: SafetyLensUnreachable
+        exp_alerts:
+          - exp_labels: {job: safetylens, instance: "dashboard:8000"}
+            exp_annotations:
+              summary: Prometheus cannot scrape the dashboard
+      - eval_time: 18s
+        alertname: SafetyLensEvidenceUnavailable
+        exp_alerts: []
+      - eval_time: 22s
+        alertname: SafetyLensUnreachable
+        exp_alerts: []
+      - eval_time: 32s
+        alertname: SafetyLensEvidenceUnavailable
+        exp_alerts:
+          - exp_labels: {job: safetylens, instance: "dashboard:8000"}
+            exp_annotations:
+              summary: Dashboard responds but evidence is unavailable or readiness is missing
+      - eval_time: 36s
+        alertname: SafetyLensEvidenceUnavailable
+        exp_alerts: []
+  - interval: 2s
+    input_series:
+      - series: 'up{job="safetylens",instance="dashboard:8000"}'
+        values: '1x6'
+    alert_rule_test:
+      - eval_time: 12s
+        alertname: SafetyLensEvidenceUnavailable
+        exp_alerts:
+          - exp_labels: {job: safetylens, instance: "dashboard:8000"}
+            exp_annotations:
+              summary: Dashboard responds but evidence is unavailable or readiness is missing

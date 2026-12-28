@@ -1,0 +1,15 @@
+groups:
+  - name: safetylens
+    rules:
+      - alert: SafetyLensUnreachable
+        expr: up{job="safetylens"} == 0 or absent(up{job="safetylens"})
+        for: 10s
+        annotations:
+          summary: Prometheus cannot scrape the dashboard
+      - alert: SafetyLensEvidenceUnavailable
+        expr: |
+          (safetylens_evidence_ready{job="safetylens"} == 0)
+          or (up{job="safetylens"} == 1 unless on(job,instance) safetylens_evidence_ready{job="safetylens"})
+        for: 10s
+        annotations:
+          summary: Dashboard responds but evidence is unavailable or readiness is missing

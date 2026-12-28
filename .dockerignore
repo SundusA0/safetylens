@@ -1,0 +1,17 @@
+**
+!dashboard/__init__.py
+!dashboard/api.py
+!dashboard/evidence.py
+!dashboard/monitoring.py
+!dashboard/report.py
+!dashboard/requirements-tested.txt
+!dashboard/static/index.html
+!dashboard/static/favicon.svg
+!dashboard/static/style.css
+!dashboard/static/app.js
+!research/experiment-001/metrics.json
+!research/experiment-001/audit.json
+!research/experiment-002/integrity_audit.json
+!research/experiment-003/manual.json
+!research/experiment-004/calibration.json
+!research/experiment-006/warehouse_audit.json

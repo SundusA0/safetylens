@@ -50,6 +50,10 @@ The [captioned MP4](docs/dashboard-demo.mp4) shows the original BioDEX evidence,
 
 **Verification:** [automated software and archive-integrity checks](https://github.com/SundusA0/safetylens/actions/workflows/release-check.yml), including the screening study tests and Chromium smoke check.
 
+### Dashboard reliability
+
+The [Docker and Prometheus drill](ops/README.md) distinguishes an unreachable API from a running service that cannot load its evidence. It verifies alert firing and recovery for both cases. A separate [Azure Blob Storage SDK check](ops/azure/README.md) exercises conditional updates in Azurite and an optional live read of public Microsoft metadata. All research outputs stay local.
+
 ## Reproducibility and supporting research
 
 - [Original benchmark and data audit](research/experiment-001/README.md): pinned source revision and seven source-file hashes.
