@@ -1,5 +1,7 @@
 # Evidence traceability and publication readiness
 
+> **Historical draft.** This map and checklist track the Experiment 008 manuscript. See the [research index](../../docs/research-record.md#research-record) for experiment status and the [release scope](../../docs/research-scope.md#scope) for what the public repository covers.
+
 | Manuscript section | Source archive | Verification |
 |---|---|---|
 | Original cohort and test | [Audit](../experiment-001/audit.json), [metrics](../experiment-001/metrics.json), [protocol](../experiment-001/README.md) | Two original runs matched |
@@ -9,9 +11,8 @@
 | External evidence | [Feasibility](../experiment-005/README.md) | Not externally validated |
 | Warehouse | [Audit](../experiment-006/warehouse_audit.json), [record](../experiment-006/README.md) | Real-data reconciliation passed |
 | Research dashboard | [Initial CI](https://github.com/SundusA0/safetylens/actions/runs/49626433475), [refined CI](https://github.com/SundusA0/safetylens/actions/runs/49627913880) | Four refined API tests and Chromium smoke check passed |
-
 | FDA identifier and temporal cohort feasibility | [009](../experiment-009/pilot.json), [010](../experiment-010/results.json), [011](../experiment-011/results.json), [012](../experiment-012/results.json), [013](../experiment-013/results.json) | Verified aggregate outputs; provisional links/labels only |
-| Human citation verification | [014 protocol](../experiment-014/README.md) | Pending; no human decisions or external scores |
+| Human citation verification | [014 protocol](../experiment-014/README.md) | Archived without execution. No human decisions or external scores. |
 
 ## Release checklist
 
@@ -28,4 +29,4 @@
 - [ ] Investigate Experiment 003 numerical variation; repeat calibration if making repeatability claims.
 - [ ] Obtain independent compatible labels and prospective workflow evidence before external-validity or utility claims.
 
-No journal selected or submission made. Keep repository private pending owner-approved release.
+At the draft stage, no journal had been selected and no manuscript had been submitted. The checklist called for keeping the repository private until the owner approved release. See the [current data and licensing terms](../../README.md#data-and-licensing).
